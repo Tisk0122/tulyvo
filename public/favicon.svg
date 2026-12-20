@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="tulyvo-bg" x1="10" y1="6" x2="54" y2="60" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4468FF"/>
+      <stop offset="1" stop-color="#2344D8"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="18" fill="url(#tulyvo-bg)"/>
+  <path d="M19 21.5h22.5a4.25 4.25 0 0 1 0 8.5H36v15.5a4.5 4.5 0 0 1-9 0V30h-8a4.25 4.25 0 0 1 0-8.5Z" fill="#ffffff"/>
+  <circle cx="47.5" cy="45" r="4.25" fill="#BED0FF"/>
+</svg>
