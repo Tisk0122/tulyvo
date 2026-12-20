@@ -1,6 +1,13 @@
 import { BarChart3, Download } from 'lucide-react';
 import { useState } from 'react';
-import { CopyButton, ErrorBanner, OutputPanel, Placeholder, RunBar } from '../components/ui';
+import {
+  CopyButton,
+  ErrorBanner,
+  OutputPanel,
+  Placeholder,
+  RunBar,
+  Textarea,
+} from '../components/ui';
 import { useCopy } from '../hooks/useCopy';
 import { useRunHotkey } from '../hooks/useHotkeys';
 import { downloadText } from '../lib/download';
@@ -64,13 +71,10 @@ export default function CharacterCountTool() {
           </label>
           <span className="field-meta">{formatNumber(text.length)} 文字を入力中</span>
         </div>
-        <textarea
-          id="character-count-input"
-          className="textarea"
-          rows={9}
+        <Textarea rows={9}
           placeholder="文字数を数えたい文章を入力してください。"
           value={text}
-          onChange={(event) => setText(event.target.value)}
+          onChange={(next) => setText(next)}
         />
       </div>
 

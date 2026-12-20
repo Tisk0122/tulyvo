@@ -8,6 +8,7 @@ import {
   RunBar,
   SegmentedControl,
   SwitchRow,
+  Textarea,
 } from '../components/ui';
 import { useCopy } from '../hooks/useCopy';
 import { useRunHotkey } from '../hooks/useHotkeys';
@@ -78,17 +79,14 @@ export default function Base64Tool() {
           </label>
           <span className="field-meta">{mode === 'encode' ? 'UTF-8対応' : 'URL-safe形式にも対応'}</span>
         </div>
-        <textarea
-          id="base64-input"
-          className={`textarea ${mode === 'decode' ? 'textarea--mono' : ''}`.trim()}
-          rows={7}
+        <Textarea rows={7}
           placeholder={
             mode === 'encode'
               ? 'エンコードしたいテキストを入力してください。日本語や絵文字も変換できます。'
               : 'デコードしたいBase64文字列を貼り付けてください。例: VHVseXZv'
           }
           value={input}
-          onChange={(event) => setInput(event.target.value)}
+          onChange={(next) => setInput(next)}
           spellCheck={false}
         />
       </div>
@@ -136,10 +134,7 @@ export default function Base64Tool() {
         }
       >
         {output !== null ? (
-          <textarea
-            readOnly
-            className={`textarea ${mode === 'encode' ? 'textarea--mono' : ''}`.trim()}
-            rows={7}
+          <Textarea rows={7}
             value={output}
             aria-label={outputLabel}
           />

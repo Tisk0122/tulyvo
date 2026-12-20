@@ -1,7 +1,19 @@
 import { Download, ImagePlus } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { PdfComparePreview, PdfDropzone } from '../components/PdfToolParts';
-import { ErrorBanner, OutputPanel, RunBar, SegmentedControl, SelectField, Spinner } from '../components/ui';
+import {
+  CustomColorPicker,
+  CustomSlider,
+  ErrorBanner,
+  NumberInput,
+  OutputPanel,
+  RunBar,
+  SegmentedControl,
+  SelectField,
+  Spinner,
+  Textarea,
+  TextInput,
+} from '../components/ui';
 import { useToast } from '../context/ToastContext';
 import { usePdfFile } from '../hooks/usePdfFile';
 import { usePdfTextSupport } from '../hooks/usePdfTextSupport';
@@ -219,18 +231,7 @@ export default function PdfAddImageTool() {
         <label htmlFor="pdf-image-caption" className="field-label">
           説明テキスト（任意）
         </label>
-        <textarea
-          id="pdf-image-caption"
-          className="textarea"
-          rows={2}
-          value={caption}
-          disabled={processing}
-          placeholder="例: 図1. ロゴの説明"
-          onChange={(event) => {
-            setCaption(event.target.value);
-            setResult(null);
-          }}
-        />
+        <Textarea value={caption} onChange={(next) => { setCaption(next); setResult(null); }} rows={2} disabled={processing} placeholder="例: 図1. ロゴの説明" />
         <p className="field-hint">
           画像の下に説明テキストを配置します。日本語・全角記号は日本語フォント（Noto Sans JP）を読み込んでPDFに埋め込みます（PDFには使った文字だけのサブセットを埋め込みます）。
           {captionSupport.checking ? ' フォントでの対応を確認しています…' : ''}
@@ -247,34 +248,12 @@ export default function PdfAddImageTool() {
           <label htmlFor="pdf-image-caption-size" className="field-label">
             説明テキストのサイズ（4〜200）
           </label>
-          <input
-            id="pdf-image-caption-size"
-            type="number"
-            className="input"
-            min={4}
-            max={200}
-            step={1}
-            value={captionFontSize}
-            disabled={processing}
-            onChange={(event) => {
-              setCaptionFontSize(event.target.value);
-              setResult(null);
-            }}
-          />
+          <NumberInput value={Number(captionFontSize) || 4} min={4} max={200} step={1} disabled={processing} onChange={(next) => { setCaptionFontSize(String(next)); setResult(null); }} />
         </div>
         <div className="field">
           <span className="field-label">説明テキストの色</span>
           <div className="pdf-color-row">
-            <input
-              type="color"
-              value={captionColor}
-              disabled={processing}
-              aria-label="説明テキストの色"
-              onChange={(event) => {
-                setCaptionColor(event.target.value);
-                setResult(null);
-              }}
-            />
+            <CustomColorPicker value={captionColor} onChange={(next) => { setCaptionColor(next); setResult(null); }} />
             <span className="pdf-color-value">{captionColor.toUpperCase()}</span>
           </div>
         </div>
@@ -285,20 +264,7 @@ export default function PdfAddImageTool() {
             </label>
             <span className="field-value">{captionOpacity}%</span>
           </div>
-          <input
-            id="pdf-image-caption-opacity"
-            type="range"
-            className="range"
-            min={0}
-            max={100}
-            step={1}
-            value={captionOpacity}
-            disabled={processing}
-            onChange={(event) => {
-              setCaptionOpacity(Number(event.target.value));
-              setResult(null);
-            }}
-          />
+          <CustomSlider min={0} max={100} step={1} value={captionOpacity} disabled={processing} onChange={(next) => { setCaptionOpacity(next); setResult(null); }} />
         </div>
         <SelectField
           label="位置"
@@ -322,20 +288,7 @@ export default function PdfAddImageTool() {
             </label>
             <span className="field-value">{widthPercent}%</span>
           </div>
-          <input
-            id="pdf-image-width"
-            type="range"
-            className="range"
-            min={5}
-            max={100}
-            step={1}
-            value={widthPercent}
-            disabled={processing}
-            onChange={(event) => {
-              setWidthPercent(Number(event.target.value));
-              setResult(null);
-            }}
-          />
+          <CustomSlider min={5} max={100} step={1} value={widthPercent} disabled={processing} onChange={(next) => { setWidthPercent(next); setResult(null); }} />
         </div>
         <div className="field">
           <div className="field-head">
@@ -344,20 +297,7 @@ export default function PdfAddImageTool() {
             </label>
             <span className="field-value">{opacity}%</span>
           </div>
-          <input
-            id="pdf-image-opacity"
-            type="range"
-            className="range"
-            min={0}
-            max={100}
-            step={1}
-            value={opacity}
-            disabled={processing}
-            onChange={(event) => {
-              setOpacity(Number(event.target.value));
-              setResult(null);
-            }}
-          />
+          <CustomSlider min={0} max={100} step={1} value={opacity} disabled={processing} onChange={(next) => { setOpacity(next); setResult(null); }} />
         </div>
         <div className="field">
           <div className="field-head">
@@ -366,20 +306,7 @@ export default function PdfAddImageTool() {
             </label>
             <span className="field-value">{rotation}°</span>
           </div>
-          <input
-            id="pdf-image-rotation"
-            type="range"
-            className="range"
-            min={-180}
-            max={180}
-            step={1}
-            value={rotation}
-            disabled={processing}
-            onChange={(event) => {
-              setRotation(Number(event.target.value));
-              setResult(null);
-            }}
-          />
+          <CustomSlider min={-180} max={180} step={1} value={rotation} disabled={processing} onChange={(next) => { setRotation(next); setResult(null); }} />
         </div>
         <div className="field">
           <span className="field-label">適用するページ</span>
@@ -401,17 +328,7 @@ export default function PdfAddImageTool() {
             <label htmlFor="pdf-image-pages" className="field-label">
               ページ指定（例: 1-3,5）
             </label>
-            <input
-              id="pdf-image-pages"
-              className="input input--mono"
-              value={rangeInput}
-              disabled={processing}
-              placeholder="1-3,5"
-              onChange={(event) => {
-                setRangeInput(event.target.value);
-                setResult(null);
-              }}
-            />
+            <TextInput value={rangeInput} onChange={(next) => { setRangeInput(next); setResult(null); }} placeholder="1-3,5" disabled={processing} />
           </div>
         ) : null}
       </div>

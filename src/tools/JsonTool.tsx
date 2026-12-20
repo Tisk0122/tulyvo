@@ -1,6 +1,14 @@
 import { AlertCircle, Braces, CheckCircle2, Download } from 'lucide-react';
 import { useState } from 'react';
-import { CopyButton, OutputPanel, Placeholder, RunBar, SegmentedControl, SelectField } from '../components/ui';
+import {
+  CopyButton,
+  OutputPanel,
+  Placeholder,
+  RunBar,
+  SegmentedControl,
+  SelectField,
+  Textarea,
+} from '../components/ui';
 import { useCopy } from '../hooks/useCopy';
 import { useRunHotkey } from '../hooks/useHotkeys';
 import { downloadText } from '../lib/download';
@@ -97,13 +105,10 @@ export default function JsonTool() {
           </label>
           <span className="field-meta">入力はブラウザ内だけで処理されます</span>
         </div>
-        <textarea
-          id="json-input"
-          className="textarea textarea--mono"
-          rows={11}
+        <Textarea rows={11}
           placeholder={'JSONを貼り付けてください。\n例: {"name":"Tulyvo","tools":18}'}
           value={input}
-          onChange={(event) => setInput(event.target.value)}
+          onChange={(next) => setInput(next)}
           spellCheck={false}
         />
       </div>
@@ -179,10 +184,7 @@ export default function JsonTool() {
         {result ? (
           <>
             {result.output !== null ? (
-              <textarea
-                readOnly
-                className="textarea textarea--mono"
-                rows={12}
+              <Textarea rows={12}
                 value={result.output}
                 aria-label="変換結果のJSON"
               />

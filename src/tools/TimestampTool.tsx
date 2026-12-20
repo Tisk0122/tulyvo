@@ -2,12 +2,15 @@ import { Clock3, Download, Globe2 } from 'lucide-react';
 import { useState } from 'react';
 import {
   CopyButton,
+  DatePicker,
   ErrorBanner,
   OutputPanel,
   Placeholder,
   RunBar,
   SegmentedControl,
   SelectField,
+  TextInput,
+  TimePicker,
 } from '../components/ui';
 import { useCopy } from '../hooks/useCopy';
 import { useRunHotkey } from '../hooks/useHotkeys';
@@ -40,6 +43,8 @@ export default function TimestampTool() {
   const [mode, setMode] = useState<TimestampMode>('toDate');
   const [timestampInput, setTimestampInput] = useState('');
   const [dateInput, setDateInput] = useState('');
+  const [datePart, setDatePart] = useState('');
+  const [timePart, setTimePart] = useState('00:00');
   const [unit, setUnit] = useState<TimestampUnit>('auto');
   const [result, setResult] = useState<DateDetails | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -71,13 +76,18 @@ export default function TimestampTool() {
     if (mode === 'toDate') {
       setTimestampInput(String(unit === 'milliseconds' ? now.getTime() : Math.floor(now.getTime() / 1000)));
     } else {
-      setDateInput(toDatetimeLocalValue(now));
+      const local = toDatetimeLocalValue(now);
+      setDatePart(local.slice(0, 10));
+      setTimePart(local.slice(11, 16));
+      setDateInput(local);
     }
   };
 
   const reset = () => {
     setTimestampInput('');
     setDateInput('');
+    setDatePart('');
+    setTimePart('00:00');
     setUnit('auto');
     setResult(null);
     setError(null);
@@ -121,17 +131,7 @@ export default function TimestampTool() {
             <label htmlFor="timestamp-input" className="field-label">
               Unix Timestamp
             </label>
-            <input
-              id="timestamp-input"
-              type="text"
-              className="input input--mono"
-              inputMode="numeric"
-              placeholder="例: 1766140200"
-              value={timestampInput}
-              onChange={(event) => setTimestampInput(event.target.value)}
-              autoComplete="off"
-              spellCheck={false}
-            />
+            <TextInput value={timestampInput} onChange={setTimestampInput} placeholder="例: 1766140200" />
             <p className="field-hint">整数で入力してください。自動判定では11桁以下を秒、12桁以上をミリ秒として扱います。</p>
           </div>
           <SelectField
@@ -152,14 +152,10 @@ export default function TimestampTool() {
           <label htmlFor="datetime-input" className="field-label">
             日時（ローカル時刻）
           </label>
-          <input
-            id="datetime-input"
-            type="datetime-local"
-            step={1}
-            className="input input--mono"
-            value={dateInput}
-            onChange={(event) => setDateInput(event.target.value)}
-          />
+          <div className="field-row field-row--timestamp">
+            <DatePicker value={datePart} onChange={(value) => { setDatePart(value); setDateInput(value ? `${value}T${timePart || '00:00'}:00` : ''); }} />
+            <TimePicker value={timePart} onChange={(value) => { setTimePart(value); setDateInput(datePart ? `${datePart}T${value || '00:00'}:00` : ''); }} />
+          </div>
           <p className="field-hint">
             入力した日時は、この端末のタイムゾーン（{timeZone.timeZone}）として解釈されます。
           </p>

@@ -20,7 +20,7 @@ function ensureTtfSubsetPatch(fontBytes: Uint8Array): boolean {
     const proto = Object.getPrototypeOf(probeSubset) as {
       _addGlyph?: (this: { glyf?: unknown[]; offset?: number }, glyphId: number) => number;
     } | null;
-    if (proto && typeof proto._addGlyph === 'function' && Array.isArray(probeSubset.glyf)) {
+    if (proto && typeof proto._addGlyph === 'function') {
       const original = proto._addGlyph;
       proto._addGlyph = function patchedAddGlyph(this: { glyf?: unknown[]; offset?: number }, glyphId: number) {
         const result = original.call(this, glyphId);

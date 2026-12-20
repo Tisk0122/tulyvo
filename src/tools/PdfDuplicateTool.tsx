@@ -1,7 +1,16 @@
 import { CopyPlus, Download } from 'lucide-react';
 import { useState } from 'react';
 import { PdfBytesPreview, PdfDropzone } from '../components/PdfToolParts';
-import { ErrorBanner, OutputPanel, Placeholder, RunBar, SegmentedControl, Spinner } from '../components/ui';
+import {
+  ErrorBanner,
+  OutputPanel,
+  Placeholder,
+  RunBar,
+  SegmentedControl,
+  Spinner,
+  TextInput,
+  NumberInput,
+} from '../components/ui';
 import { useToast } from '../context/ToastContext';
 import { usePdfFile } from '../hooks/usePdfFile';
 import { downloadBlob } from '../lib/download';
@@ -120,14 +129,11 @@ export default function PdfDuplicateTool() {
           <label htmlFor="pdf-dup-pages" className="field-label">
             複製するページ（例: 1,3-4）
           </label>
-          <input
-            id="pdf-dup-pages"
-            className="input input--mono"
-            value={pagesInput}
+          <TextInput value={pagesInput}
             disabled={processing}
             placeholder="1,3-4"
-            onChange={(event) => {
-              setPagesInput(event.target.value);
+            onChange={(next) => {
+              setPagesInput(next);
               setResult(null);
             }}
           />
@@ -137,16 +143,12 @@ export default function PdfDuplicateTool() {
           <label htmlFor="pdf-dup-count" className="field-label">
             複製するセット数（1〜20）
           </label>
-          <input
-            id="pdf-dup-count"
-            type="number"
-            className="input"
-            min={1}
+          <NumberInput min={1}
             max={20}
             value={copies}
             disabled={processing}
-            onChange={(event) => {
-              setCopies(event.target.value);
+            onChange={(next) => {
+              setCopies(String(next));
               setResult(null);
             }}
           />
@@ -173,16 +175,12 @@ export default function PdfDuplicateTool() {
             <label htmlFor="pdf-dup-after" className="field-label">
               挿入先のページ番号
             </label>
-            <input
-              id="pdf-dup-after"
-              type="number"
-              className="input"
-              min={1}
+            <NumberInput min={1}
               max={pdf?.info.pageCount ?? 1}
               value={afterPage}
               disabled={processing}
-              onChange={(event) => {
-                setAfterPage(event.target.value);
+              onChange={(next) => {
+                setAfterPage(String(next));
                 setResult(null);
               }}
             />

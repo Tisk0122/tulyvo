@@ -1,6 +1,13 @@
 import { Barcode, Copy, Download } from 'lucide-react';
 import { useRef, useState } from 'react';
-import { ErrorBanner, OutputPanel, Placeholder, RunBar } from '../components/ui';
+import {
+  CustomSelect,
+  ErrorBanner,
+  OutputPanel,
+  Placeholder,
+  RunBar,
+  TextInput,
+} from '../components/ui';
 import { useToast } from '../context/ToastContext';
 import { downloadBlob } from '../lib/download';
 
@@ -69,13 +76,11 @@ export default function BarcodeGenerateTool() {
     <div className="tool-stack">
       <div className="field">
         <label htmlFor="barcode-text" className="field-label">文字列</label>
-        <input id="barcode-text" className="input input--mono" value={text} onChange={(e) => setText(e.target.value)} />
+        <TextInput value={text} onChange={setText} />
       </div>
       <div className="field">
         <span className="field-label">形式</span>
-        <select className="input" value={format} onChange={(e) => setFormat(e.target.value)}>
-          {FORMATS.map((f) => <option key={f.value} value={f.value}>{f.label}</option>)}
-        </select>
+        <CustomSelect value={format} onChange={setFormat} options={FORMATS.map((f) => ({ value: f.value, label: f.label }))} />
       </div>
       <RunBar onRun={run} onReset={() => { setText(''); setGenerated(false); setError(null); }} runLabel="生成する" loading={false} />
       {error ? <ErrorBanner message={error} /> : null}

@@ -1,6 +1,13 @@
 import { CheckCircle2, Download, GitCompareArrows, Plus, Minus } from 'lucide-react';
 import { useState } from 'react';
-import { CopyButton, ErrorBanner, OutputPanel, Placeholder, RunBar } from '../components/ui';
+import {
+  CopyButton,
+  ErrorBanner,
+  OutputPanel,
+  Placeholder,
+  RunBar,
+  Textarea,
+} from '../components/ui';
 import { useCopy } from '../hooks/useCopy';
 import { useRunHotkey } from '../hooks/useHotkeys';
 import { downloadText } from '../lib/download';
@@ -56,13 +63,10 @@ export default function TextCompareTool() {
             </label>
             <span className="field-meta field-meta--removed">削除された行は赤で表示</span>
           </div>
-          <textarea
-            id="compare-before"
-            className="textarea textarea--mono"
-            rows={9}
+          <Textarea rows={9}
             placeholder="変更前のテキストを入力してください。"
             value={before}
-            onChange={(event) => setBefore(event.target.value)}
+            onChange={(next) => setBefore(next)}
           />
         </div>
         <div className="field">
@@ -72,13 +76,10 @@ export default function TextCompareTool() {
             </label>
             <span className="field-meta field-meta--added">追加された行は緑で表示</span>
           </div>
-          <textarea
-            id="compare-after"
-            className="textarea textarea--mono"
-            rows={9}
+          <Textarea rows={9}
             placeholder="変更後のテキストを入力してください。"
             value={after}
-            onChange={(event) => setAfter(event.target.value)}
+            onChange={(next) => setAfter(next)}
           />
         </div>
       </div>

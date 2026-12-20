@@ -1,6 +1,13 @@
 import { Code2, Download, FileText } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import { Button, CopyButton, OutputPanel, Placeholder, RunBar } from '../components/ui';
+import {
+  Button,
+  CopyButton,
+  OutputPanel,
+  Placeholder,
+  RunBar,
+  Textarea,
+} from '../components/ui';
 import { useCopy } from '../hooks/useCopy';
 import { useToast } from '../context/ToastContext';
 import { downloadText } from '../lib/download';
@@ -50,13 +57,10 @@ export default function MarkdownTool() {
             </label>
             <span className="pane-meta">入力</span>
           </div>
-          <textarea
-            id="markdown-input"
-            className="textarea textarea--mono markdown-editor"
-            rows={18}
+          <Textarea rows={18}
             placeholder={PLACEHOLDER}
             value={source}
-            onChange={(event) => setSource(event.target.value)}
+            onChange={(next) => setSource(next)}
             spellCheck={false}
           />
         </div>
@@ -108,10 +112,7 @@ export default function MarkdownTool() {
         }
       >
         {source.trim() ? (
-          <textarea
-            readOnly
-            className="textarea textarea--mono"
-            rows={7}
+          <Textarea rows={7}
             value={html}
             aria-label="変換されたHTML"
           />

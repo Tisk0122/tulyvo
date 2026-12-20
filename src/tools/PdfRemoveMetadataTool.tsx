@@ -1,7 +1,14 @@
 import { Download, ShieldOff } from 'lucide-react';
 import { useState } from 'react';
 import { PdfDropzone } from '../components/PdfToolParts';
-import { ErrorBanner, OutputPanel, Placeholder, RunBar, Spinner } from '../components/ui';
+import {
+  CustomCheckbox,
+  ErrorBanner,
+  OutputPanel,
+  Placeholder,
+  RunBar,
+  Spinner,
+} from '../components/ui';
 import { useToast } from '../context/ToastContext';
 import { usePdfFile } from '../hooks/usePdfFile';
 import { downloadBlob } from '../lib/download';
@@ -122,8 +129,7 @@ export default function PdfRemoveMetadataTool() {
         <div className="pdf-check-grid">
           {PDF_METADATA_FIELDS.map((entry) => (
             <label key={entry.value} className={`icon-size-option ${selected.has(entry.value) ? 'is-selected' : ''}`.trim()}>
-              <input type="checkbox" checked={selected.has(entry.value)} disabled={processing} onChange={() => toggleField(entry.value)} />
-              {entry.label}
+              <CustomCheckbox checked={selected.has(entry.value)} disabled={processing} onChange={() => toggleField(entry.value)} label={entry.label} />
             </label>
           ))}
         </div>

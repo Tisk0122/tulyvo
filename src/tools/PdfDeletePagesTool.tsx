@@ -2,7 +2,14 @@ import { Download, FileMinus } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { PdfBytesPreview, PdfDropzone, PdfPageGrid, type PdfGridItem } from '../components/PdfToolParts';
 import { usePdfJsDocument } from '../hooks/usePdfJsDocument';
-import { ErrorBanner, OutputPanel, Placeholder, RunBar, Spinner } from '../components/ui';
+import {
+  ErrorBanner,
+  OutputPanel,
+  Placeholder,
+  RunBar,
+  Spinner,
+  TextInput,
+} from '../components/ui';
 import { useToast } from '../context/ToastContext';
 import { usePdfFile } from '../hooks/usePdfFile';
 import { downloadBlob } from '../lib/download';
@@ -148,14 +155,7 @@ export default function PdfDeletePagesTool() {
             <label htmlFor="pdf-delete-input" className="field-label">
               削除するページ（例: 1-3,5）
             </label>
-            <input
-              id="pdf-delete-input"
-              className="input input--mono"
-              value={input}
-              disabled={processing}
-              placeholder="1-3,5"
-              onChange={(event) => applyInput(event.target.value, pdf.info.pageCount)}
-            />
+            <TextInput value={input} onChange={(value) => applyInput(value, pdf.info.pageCount)} placeholder="1-3,5" disabled={processing} />
             {inputError ? <p className="field-hint field-hint--error">{inputError}</p> : <p className="field-hint">下のページ一覧をクリックして、削除するページを選択することもできます。</p>}
           </div>
 

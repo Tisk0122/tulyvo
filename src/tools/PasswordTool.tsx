@@ -2,7 +2,9 @@ import { Download, KeyRound } from 'lucide-react';
 import { useState } from 'react';
 import {
   CopyButton,
+  CustomSlider,
   ErrorBanner,
+  NumberInput,
   OutputPanel,
   Placeholder,
   RunBar,
@@ -75,33 +77,9 @@ export default function PasswordTool() {
           <span className="field-value">{options.length} 文字</span>
         </div>
         <div className="password-length-row">
-          <input
-            id="password-length"
-            type="range"
-            className="range"
-            min={PASSWORD_LIMITS.min}
-            max={PASSWORD_LIMITS.max}
-            step={1}
-            value={options.length}
-            onChange={(event) => updateOptions({ length: Number(event.target.value) })}
-            aria-valuetext={`${options.length}文字`}
-          />
+          <CustomSlider min={PASSWORD_LIMITS.min} max={PASSWORD_LIMITS.max} step={1} value={options.length} onChange={(next) => updateOptions({ length: next })} />
           <div className="input-with-suffix password-length-number">
-            <input
-              id="password-length-number"
-              type="number"
-              className="input input--mono"
-              min={PASSWORD_LIMITS.min}
-              max={PASSWORD_LIMITS.max}
-              step={1}
-              inputMode="numeric"
-              value={options.length}
-              aria-label="パスワードの文字数"
-              onChange={(event) => {
-                const next = Number(event.target.value);
-                if (Number.isFinite(next)) updateOptions({ length: clamp(Math.round(next), PASSWORD_LIMITS.min, PASSWORD_LIMITS.max) });
-              }}
-            />
+            <NumberInput value={options.length} min={PASSWORD_LIMITS.min} max={PASSWORD_LIMITS.max} step={1} onChange={(next) => { const n=Number(next); if (Number.isFinite(n)) updateOptions({ length: clamp(Math.round(n), PASSWORD_LIMITS.min, PASSWORD_LIMITS.max) }); }} />
             <span className="input-suffix">文字</span>
           </div>
         </div>

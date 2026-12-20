@@ -2,7 +2,15 @@ import { Download, Image as ImageIcon, RotateCw } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { FileDropzone } from '../components/FileDropzone';
 import { ImagePreviewCard } from '../components/ImagePreviewCard';
-import { ErrorBanner, OutputPanel, Placeholder, RunBar, SegmentedControl, Spinner } from '../components/ui';
+import {
+  CustomSlider,
+  ErrorBanner,
+  OutputPanel,
+  Placeholder,
+  RunBar,
+  SegmentedControl,
+  Spinner,
+} from '../components/ui';
 import { useToast } from '../context/ToastContext';
 import { useRunHotkey } from '../hooks/useHotkeys';
 import { useImageFile } from '../hooks/useImageFile';
@@ -126,7 +134,7 @@ export default function ImageRotateTool() {
             <label htmlFor="rotate-angle" className="field-label">回転角度</label>
             <span className="field-value">{angle}°</span>
           </div>
-          <input id="rotate-angle" type="range" className="range" min={0} max={360} step={1} value={angle} disabled={!meta || working} onChange={(e) => { setAngle(Number(e.target.value)); runRef.current += 1; setResult(null); }} />
+          <CustomSlider min={0} max={360} step={1} value={angle} disabled={!meta || working} onChange={(next) => { setAngle(next); runRef.current += 1; setResult(null); }} />
         </div>
         <div className="field">
           <span className="field-label">反転</span>

@@ -1,7 +1,16 @@
 import { Download, Eye, Gauge } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { PdfComparePreview, PdfDropzone } from '../components/PdfToolParts';
-import { ErrorBanner, OutputPanel, RunBar, SegmentedControl, SelectField, Spinner } from '../components/ui';
+import {
+  ErrorBanner,
+  OutputPanel,
+  RunBar,
+  SegmentedControl,
+  SelectField,
+  Spinner,
+  CustomCheckbox,
+  NumberInput,
+} from '../components/ui';
 import { useToast } from '../context/ToastContext';
 import { usePdfFile } from '../hooks/usePdfFile';
 import { downloadBlob } from '../lib/download';
@@ -371,17 +380,13 @@ export default function PdfOptimizeTool({ mode = 'compress' }: PdfOptimizeToolPr
                 </label>
                 <span className="field-value">{imageQuality}%</span>
               </div>
-              <input
-                id="pdf-optimize-image-quality"
-                type="range"
-                className="range"
-                min={30}
+              <NumberInput min={30}
                 max={100}
                 step={1}
                 value={imageQuality}
                 disabled={processing}
-                onChange={(event) => {
-                  setImageQuality(Number(event.target.value));
+                onChange={(next) => {
+                  setImageQuality(Number(next));
                   clearResult();
                 }}
               />
@@ -432,17 +437,13 @@ export default function PdfOptimizeTool({ mode = 'compress' }: PdfOptimizeToolPr
                 </label>
                 <span className="field-value">{quality}%</span>
               </div>
-              <input
-                id="pdf-optimize-quality"
-                type="range"
-                className="range"
-                min={20}
+              <NumberInput min={20}
                 max={100}
                 step={1}
                 value={quality}
                 disabled={processing}
-                onChange={(event) => {
-                  setQuality(Number(event.target.value));
+                onChange={(next) => {
+                  setQuality(Number(next));
                   setPreset('custom');
                   clearResult();
                 }}
@@ -455,12 +456,10 @@ export default function PdfOptimizeTool({ mode = 'compress' }: PdfOptimizeToolPr
         <div className="field">
           <span className="field-label">メタデータ</span>
           <label className="icon-size-option">
-            <input
-              type="checkbox"
-              checked={removeMetadata}
+            <CustomCheckbox checked={removeMetadata}
               disabled={processing}
-              onChange={(event) => {
-                setRemoveMetadata(event.target.checked);
+              onChange={(next) => {
+                setRemoveMetadata(next);
                 clearResult();
               }}
             />

@@ -1,6 +1,13 @@
 import { Copy, Download, Image as ImageIcon } from 'lucide-react';
 import { useRef, useState } from 'react';
-import { ErrorBanner, OutputPanel, Placeholder, RunBar, SegmentedControl } from '../components/ui';
+import {
+  ErrorBanner,
+  OutputPanel,
+  Placeholder,
+  RunBar,
+  SegmentedControl,
+  Textarea,
+} from '../components/ui';
 import { useToast } from '../context/ToastContext';
 import { useCopy } from '../hooks/useCopy';
 import { downloadBlob } from '../lib/download';
@@ -71,14 +78,14 @@ export default function ImageBase64Tool() {
           {file ? <p className="tool-note">{file.name}</p> : null}
           {previewUrl ? <img src={previewUrl} alt="プレビュー" style={{ maxWidth: '100%', borderRadius: '12px' }} /> : null}
           <OutputPanel title="Base64 / Data URI" actions={<button type="button" className="btn btn--primary btn--sm" disabled={!dataUri} onClick={() => copy(dataUri, 'Data URIをコピーしました')}><Copy size={15} />コピー</button>}>
-            <textarea className="textarea" rows={6} value={dataUri} readOnly spellCheck={false} />
+            <Textarea rows={6} value={dataUri} readOnly spellCheck={false} />
           </OutputPanel>
         </>
       ) : (
         <>
           <div className="field">
             <label htmlFor="base64-input" className="field-label">Base64またはData URI</label>
-            <textarea id="base64-input" className="textarea" rows={6} value={dataUri} onChange={(e) => setDataUri(e.target.value)} spellCheck={false} />
+            <Textarea rows={6} value={dataUri} onChange={(next) => setDataUri(next)} spellCheck={false} />
           </div>
           <RunBar onRun={decode} onReset={() => { setDataUri(''); setDecodedSrc(null); setError(null); }} runLabel="デコードする" loading={false} />
           {error ? <ErrorBanner message={error} /> : null}

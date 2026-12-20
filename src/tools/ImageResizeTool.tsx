@@ -11,6 +11,7 @@ import {
   SelectField,
   Spinner,
   SwitchRow,
+  NumberInput,
 } from '../components/ui';
 import { useToast } from '../context/ToastContext';
 import { useRunHotkey } from '../hooks/useHotkeys';
@@ -290,18 +291,13 @@ export default function ImageResizeTool() {
                   幅
                 </label>
                 <div className="input-with-suffix">
-                  <input
-                    id="resize-width"
-                    type="number"
-                    className="input input--mono"
-                    min={1}
+                  <NumberInput min={1}
                     max={MAX_CANVAS_DIMENSION}
                     step={1}
-                    inputMode="numeric"
                     placeholder="幅"
                     value={widthInput}
                     disabled={inputDisabled}
-                    onChange={(event) => applyWidth(event.target.value)}
+                    onChange={(next) => applyWidth(String(next))}
                   />
                   <span className="input-suffix">px</span>
                 </div>
@@ -311,18 +307,13 @@ export default function ImageResizeTool() {
                   高さ
                 </label>
                 <div className="input-with-suffix">
-                  <input
-                    id="resize-height"
-                    type="number"
-                    className="input input--mono"
-                    min={1}
+                  <NumberInput min={1}
                     max={MAX_CANVAS_DIMENSION}
                     step={1}
-                    inputMode="numeric"
                     placeholder="高さ"
                     value={heightInput}
                     disabled={inputDisabled}
-                    onChange={(event) => applyHeight(event.target.value)}
+                    onChange={(next) => applyHeight(String(next))}
                   />
                   <span className="input-suffix">px</span>
                 </div>
@@ -335,17 +326,12 @@ export default function ImageResizeTool() {
                   拡大・縮小率
                 </label>
                 <div className="input-with-suffix resize-percent-input">
-                  <input
-                    id="resize-percent"
-                    type="number"
-                    className="input input--mono"
-                    min={1}
+                  <NumberInput min={1}
                     max={400}
                     step={1}
-                    inputMode="numeric"
                     value={percentInput}
                     disabled={inputDisabled}
-                    onChange={(event) => applyPercent(event.target.value)}
+                    onChange={(next) => applyPercent(String(next))}
                   />
                   <span className="input-suffix">%</span>
                 </div>

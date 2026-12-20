@@ -3,7 +3,7 @@ import { useMemo } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { ToolCard } from '../components/ToolCard';
 import { ToolIcon } from '../components/ToolIcon';
-import { Button, SegmentedControl, SelectField } from '../components/ui';
+import { Button, SegmentedControl, SelectField, SearchInput } from '../components/ui';
 import { useLibrary } from '../context/LibraryContext';
 import { CATEGORIES, getCategory, isCategoryId } from '../data/categories';
 import { getToolsByCategory } from '../data/tools';
@@ -140,15 +140,10 @@ function CategoryView({ categoryId }: { categoryId: CategoryId }) {
               <label htmlFor="category-search" className="sr-only">
                 このカテゴリーのツールを検索
               </label>
-              <input
-                id="category-search"
-                type="search"
-                className="input search-input"
-                placeholder="このカテゴリーのツールを検索"
+              <SearchInput
                 value={rawQuery}
-                onChange={(event) => updateParams({ q: event.target.value })}
-                autoComplete="off"
-                spellCheck={false}
+                onChange={(next) => updateParams({ q: next })}
+                placeholder="このカテゴリーのツールを検索"
               />
               {rawQuery ? (
                 <button

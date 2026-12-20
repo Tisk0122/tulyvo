@@ -2,7 +2,13 @@ import { ArrowDownUp, Download } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { PdfBytesPreview, PdfDropzone, PdfPageGrid, type PdfGridItem } from '../components/PdfToolParts';
 import { usePdfJsDocument } from '../hooks/usePdfJsDocument';
-import { ErrorBanner, OutputPanel, Placeholder, RunBar, Spinner } from '../components/ui';
+import {
+  ErrorBanner,
+  OutputPanel,
+  Placeholder,
+  RunBar,
+  Spinner,
+} from '../components/ui';
 import { useToast } from '../context/ToastContext';
 import { usePdfFile } from '../hooks/usePdfFile';
 import { downloadBlob } from '../lib/download';

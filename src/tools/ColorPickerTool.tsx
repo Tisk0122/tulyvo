@@ -1,6 +1,15 @@
 import { Download } from 'lucide-react';
 import { useState } from 'react';
-import { Button, CopyButton, OutputPanel, RunBar } from '../components/ui';
+import {
+  Button,
+  CopyButton,
+  CustomColorPicker,
+  OutputPanel,
+  RunBar,
+  TextInput,
+  NumberInput,
+  CustomSlider,
+} from '../components/ui';
 import { useToast } from '../context/ToastContext';
 import { useCopy } from '../hooks/useCopy';
 import {
@@ -34,28 +43,21 @@ function ColorSlider({ id, label, value, min, max, gradient, onChange }: SliderP
       <label htmlFor={id} className="slider-label">
         {label}
       </label>
-      <input
-        id={id}
-        type="range"
-        className="range range--track"
-        min={min}
+      <CustomSlider min={min}
         max={max}
         step={1}
         value={value}
         style={{ background: gradient }}
-        onChange={(event) => onChange(Number(event.target.value))}
+        onChange={(next) => onChange(Number(next))}
       />
-      <input
-        type="number"
-        className="input input--mono slider-number"
-        min={min}
+      <NumberInput min={min}
         max={max}
         step={1}
         value={value}
         aria-label={`${label}の値`}
-        onChange={(event) => {
-          const next = Number(event.target.value);
-          if (Number.isFinite(next)) onChange(clamp(Math.round(next), min, max));
+        onChange={(next) => {
+          const parsed = Number(next);
+          if (Number.isFinite(parsed)) onChange(clamp(Math.round(parsed), min, max));
         }}
       />
     </div>
@@ -92,11 +94,6 @@ export default function ColorPickerTool() {
     } else {
       setHexError('HEXは #RRGGBB または #RGB の形式で入力してください。');
     }
-  };
-
-  const commitHexInput = () => {
-    setHexInput(hex);
-    setHexError(null);
   };
 
   const updateRgb = (patch: Partial<RgbColor>) => {
@@ -148,13 +145,7 @@ export default function ColorPickerTool() {
             <label htmlFor="color-native" className="color-native-field">
               <span className="field-label">カラーピッカー</span>
               <span className="color-native-control">
-                <input
-                  id="color-native"
-                  type="color"
-                  className="color-native"
-                  value={hex.toLowerCase()}
-                  onChange={(event) => applyHex(event.target.value.toUpperCase())}
-                />
+                <CustomColorPicker value={hex} onChange={(next) => applyHex(next.toUpperCase())} />
                 <span className="field-hint">クリックして色を選択</span>
               </span>
             </label>
@@ -166,20 +157,7 @@ export default function ColorPickerTool() {
             <label htmlFor="color-hex-input" className="field-label">
               HEX
             </label>
-            <input
-              id="color-hex-input"
-              type="text"
-              className="input input--mono"
-              value={hexInput}
-              onChange={(event) => handleHexInput(event.target.value)}
-              onBlur={commitHexInput}
-              maxLength={7}
-              placeholder="#2F54EB"
-              autoComplete="off"
-              spellCheck={false}
-              aria-invalid={Boolean(hexError)}
-              aria-describedby="color-hex-hint"
-            />
+            <TextInput value={hexInput} onChange={handleHexInput} placeholder="#2F54EB" />
             <p id="color-hex-hint" className={`field-hint ${hexError ? 'field-hint--error' : ''}`.trim()} role={hexError ? 'alert' : undefined}>
               {hexError ?? '3桁または6桁の16進数で入力できます（例: #2F54EB、#25E）。'}
             </p>

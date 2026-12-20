@@ -1,7 +1,13 @@
 import { Download, FileMinus } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { PdfComparePreview, PdfDropzone } from '../components/PdfToolParts';
-import { ErrorBanner, OutputPanel, RunBar, Spinner } from '../components/ui';
+import {
+  ErrorBanner,
+  OutputPanel,
+  RunBar,
+  Spinner,
+  TextInput,
+} from '../components/ui';
 import { useToast } from '../context/ToastContext';
 import { usePdfFile } from '../hooks/usePdfFile';
 import { downloadBlob } from '../lib/download';
@@ -118,14 +124,7 @@ export default function PdfRemovePagesTool() {
         <label htmlFor="pdf-remove-pages-input" className="field-label">
           削除する不要なページ（例: 1-3,5）
         </label>
-        <input
-          id="pdf-remove-pages-input"
-          className="input input--mono"
-          value={input}
-          disabled={processing}
-          placeholder="1-3,5"
-          onChange={(event) => applyValues(event.target.value)}
-        />
+        <TextInput value={input} onChange={(value) => applyValues(value)} placeholder="1-3,5" disabled={processing} />
         {inputError ? (
           <p className="field-hint field-hint--error">{inputError}</p>
         ) : (

@@ -2,7 +2,13 @@ import { Download, FileText, Trash2 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { PDFDocumentProxy } from 'pdfjs-dist';
 import { PdfDropzone, PdfPageGrid, PdfBytesPreview, type PdfGridItem } from '../components/PdfToolParts';
-import { ErrorBanner, OutputPanel, Placeholder, RunBar, Spinner } from '../components/ui';
+import {
+  ErrorBanner,
+  OutputPanel,
+  Placeholder,
+  RunBar,
+  Spinner,
+} from '../components/ui';
 import { useToast } from '../context/ToastContext';
 import { downloadBlob } from '../lib/download';
 import { formatBytes, stripExtension } from '../lib/format';

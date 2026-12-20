@@ -1,7 +1,9 @@
-import { useEffect } from 'react';
-import { Route, Routes, useLocation } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
+import { CommandMenu } from './components/ui';
+import { TOOLS } from './data/tools';
 import CategoryPage from './pages/CategoryPage';
 import HomePage from './pages/HomePage';
 import NotFoundPage from './pages/NotFoundPage';
@@ -48,6 +50,20 @@ function ScrollManager() {
 }
 
 export default function App() {
+  const [commandOpen, setCommandOpen] = useState(false);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const handleKey = (event: KeyboardEvent) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        setCommandOpen(true);
+      }
+    };
+    document.addEventListener('keydown', handleKey);
+    return () => document.removeEventListener('keydown', handleKey);
+  }, []);
+
   return (
     <div className="app-shell">
       <a className="skip-link" href="#main-content">
@@ -65,6 +81,14 @@ export default function App() {
         </Routes>
       </main>
       <Footer />
+      <CommandMenu
+        open={commandOpen}
+        onClose={() => setCommandOpen(false)}
+        items={TOOLS.map((tool) => ({
+          label: tool.name,
+          onSelect: () => navigate(`/tools/${tool.slug}`),
+        }))}
+      />
     </div>
   );
 }

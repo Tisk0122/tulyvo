@@ -1,7 +1,15 @@
 import { Download, Image as ImageIcon, Layers } from 'lucide-react';
 import { useMemo, useRef, useState } from 'react';
 import { FileDropzone } from '../components/FileDropzone';
-import { ErrorBanner, OutputPanel, Placeholder, RunBar, SegmentedControl, Spinner } from '../components/ui';
+import {
+  CustomCheckbox,
+  ErrorBanner,
+  OutputPanel,
+  Placeholder,
+  RunBar,
+  SegmentedControl,
+  Spinner,
+} from '../components/ui';
 import { useToast } from '../context/ToastContext';
 import { useRunHotkey } from '../hooks/useHotkeys';
 import { useImageFile } from '../hooks/useImageFile';
@@ -198,8 +206,7 @@ export default function FaviconTool() {
           <div className="icon-size-grid">
             {ALL_SIZES.map((size) => (
               <label key={size} className={`icon-size-option ${selectedSizes.includes(size) ? 'is-selected' : ''}`}>
-                <input type="checkbox" checked={selectedSizes.includes(size)} onChange={() => toggleSize(size)} />
-                {size}×{size}
+                <CustomCheckbox checked={selectedSizes.includes(size)} onChange={() => toggleSize(size)} label={`${size}×${size}`} />
               </label>
             ))}
           </div>

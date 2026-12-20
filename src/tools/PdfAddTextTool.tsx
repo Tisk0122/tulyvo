@@ -1,7 +1,19 @@
 import { Download } from 'lucide-react';
 import { useState } from 'react';
 import { PdfComparePreview, PdfDropzone } from '../components/PdfToolParts';
-import { ErrorBanner, OutputPanel, RunBar, SegmentedControl, SelectField, Spinner } from '../components/ui';
+import {
+  ErrorBanner,
+  OutputPanel,
+  RunBar,
+  SegmentedControl,
+  SelectField,
+  Spinner,
+  TextInput,
+  CustomColorPicker,
+  CustomCheckbox,
+  NumberInput,
+  Textarea,
+} from '../components/ui';
 import { useToast } from '../context/ToastContext';
 import { usePdfFile } from '../hooks/usePdfFile';
 import { usePdfTextSupport } from '../hooks/usePdfTextSupport';
@@ -117,15 +129,12 @@ export default function PdfAddTextTool() {
         <label htmlFor="pdf-text-content" className="field-label">
           追加するテキスト
         </label>
-        <textarea
-          id="pdf-text-content"
-          className="textarea"
-          rows={3}
+        <Textarea rows={3}
           value={text}
           disabled={processing}
           placeholder="例: サンプルテキスト"
-          onChange={(event) => {
-            setText(event.target.value);
+          onChange={(next) => {
+            setText(next);
             setResult(null);
           }}
         />
@@ -163,17 +172,13 @@ export default function PdfAddTextTool() {
           <label htmlFor="pdf-text-size" className="field-label">
             フォントサイズ（4〜300）
           </label>
-          <input
-            id="pdf-text-size"
-            type="number"
-            className="input"
-            min={4}
+          <NumberInput min={4}
             max={300}
             step={1}
             value={fontSize}
             disabled={processing}
-            onChange={(event) => {
-              setFontSize(event.target.value);
+            onChange={(next) => {
+              setFontSize(String(next));
               setResult(null);
             }}
           />
@@ -181,13 +186,11 @@ export default function PdfAddTextTool() {
         <div className="field">
           <span className="field-label">文字色</span>
           <div className="pdf-color-row">
-            <input
-              type="color"
-              value={color}
+            <CustomColorPicker value={color}
               disabled={processing}
               aria-label="テキストの色"
-              onChange={(event) => {
-                setColor(event.target.value);
+              onChange={(next) => {
+                setColor(next);
                 setResult(null);
               }}
             />
@@ -201,17 +204,13 @@ export default function PdfAddTextTool() {
             </label>
             <span className="field-value">{opacity}%</span>
           </div>
-          <input
-            id="pdf-text-opacity"
-            type="range"
-            className="range"
-            min={0}
+          <NumberInput min={0}
             max={100}
             step={1}
             value={opacity}
             disabled={processing}
-            onChange={(event) => {
-              setOpacity(Number(event.target.value));
+            onChange={(next) => {
+              setOpacity(Number(next));
               setResult(null);
             }}
           />
@@ -223,17 +222,13 @@ export default function PdfAddTextTool() {
             </label>
             <span className="field-value">{rotation}°</span>
           </div>
-          <input
-            id="pdf-text-rotation"
-            type="range"
-            className="range"
-            min={-180}
+          <NumberInput min={-180}
             max={180}
             step={1}
             value={rotation}
             disabled={processing}
-            onChange={(event) => {
-              setRotation(Number(event.target.value));
+            onChange={(next) => {
+              setRotation(Number(next));
               setResult(null);
             }}
           />
@@ -241,12 +236,10 @@ export default function PdfAddTextTool() {
         <div className="field">
           <span className="field-label">折り返し</span>
           <label className="icon-size-option">
-            <input
-              type="checkbox"
-              checked={wrapToPage}
+            <CustomCheckbox checked={wrapToPage}
               disabled={processing}
-              onChange={(event) => {
-                setWrapToPage(event.target.checked);
+              onChange={(next) => {
+                setWrapToPage(next);
                 setResult(null);
               }}
             />
@@ -274,14 +267,11 @@ export default function PdfAddTextTool() {
             <label htmlFor="pdf-text-pages" className="field-label">
               ページ指定（例: 1-3,5）
             </label>
-            <input
-              id="pdf-text-pages"
-              className="input input--mono"
-              value={rangeInput}
+            <TextInput value={rangeInput}
               disabled={processing}
               placeholder="1-3,5"
-              onChange={(event) => {
-                setRangeInput(event.target.value);
+              onChange={(next) => {
+                setRangeInput(next);
                 setResult(null);
               }}
             />

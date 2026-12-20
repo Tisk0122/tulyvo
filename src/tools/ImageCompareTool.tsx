@@ -2,7 +2,15 @@ import { Download, Image as ImageIcon, SlidersHorizontal } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { FileDropzone } from '../components/FileDropzone';
 import { ImagePreviewCard } from '../components/ImagePreviewCard';
-import { ErrorBanner, OutputPanel, Placeholder, RunBar, SegmentedControl, Spinner } from '../components/ui';
+import {
+  ErrorBanner,
+  OutputPanel,
+  Placeholder,
+  RunBar,
+  SegmentedControl,
+  Spinner,
+  NumberInput,
+} from '../components/ui';
 import { useToast } from '../context/ToastContext';
 import { useRunHotkey } from '../hooks/useHotkeys';
 import { useImageFile } from '../hooks/useImageFile';
@@ -194,7 +202,7 @@ export default function ImageCompareTool() {
             <label htmlFor="compare-zoom" className="field-label">拡大・縮小</label>
             <span className="field-value">{zoom}%</span>
           </div>
-          <input id="compare-zoom" type="range" className="range" min={50} max={200} step={5} value={zoom} onChange={(event) => setZoom(Number(event.target.value))} />
+          <NumberInput min={50} max={200} step={5} value={zoom} onChange={(next) => setZoom(Number(next))} />
         </div>
         {mode === 'slider' ? (
           <div className="field">
@@ -202,7 +210,7 @@ export default function ImageCompareTool() {
               <label htmlFor="compare-slider" className="field-label">スライダー位置</label>
               <span className="field-value">{sliderPos}%</span>
             </div>
-            <input id="compare-slider" type="range" className="range" min={0} max={100} step={1} value={sliderPos} onChange={(event) => { setSliderPos(Number(event.target.value)); invalidate(); }} />
+            <NumberInput min={0} max={100} step={1} value={sliderPos} onChange={(next) => { setSliderPos(Number(next)); invalidate(); }} />
           </div>
         ) : null}
         {mode === 'overlay' ? (
@@ -211,7 +219,7 @@ export default function ImageCompareTool() {
               <label htmlFor="compare-opacity" className="field-label">画像Bの透明度</label>
               <span className="field-value">{opacity}%</span>
             </div>
-            <input id="compare-opacity" type="range" className="range" min={0} max={100} step={1} value={opacity} disabled={!left.meta || !right.meta || working} onChange={(event) => { setOpacity(Number(event.target.value)); invalidate(); }} />
+            <NumberInput min={0} max={100} step={1} value={opacity} disabled={!left.meta || !right.meta || working} onChange={(next) => { setOpacity(Number(next)); invalidate(); }} />
           </div>
         ) : null}
       </div>

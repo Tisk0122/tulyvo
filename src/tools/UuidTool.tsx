@@ -1,6 +1,14 @@
 import { Download, Fingerprint } from 'lucide-react';
 import { useState } from 'react';
-import { CopyButton, ErrorBanner, OutputPanel, Placeholder, RunBar, SwitchRow } from '../components/ui';
+import {
+  CopyButton,
+  ErrorBanner,
+  NumberInput,
+  OutputPanel,
+  Placeholder,
+  RunBar,
+  SwitchRow,
+} from '../components/ui';
 import { useCopy } from '../hooks/useCopy';
 import { useRunHotkey } from '../hooks/useHotkeys';
 import { downloadText } from '../lib/download';
@@ -46,20 +54,7 @@ export default function UuidTool() {
             生成する件数
           </label>
           <div className="input-with-suffix">
-            <input
-              id="uuid-count"
-              type="number"
-              className="input input--mono"
-              min={1}
-              max={100}
-              step={1}
-              inputMode="numeric"
-              value={count}
-              onChange={(event) => {
-                const next = Number(event.target.value);
-                setCount(Number.isFinite(next) ? clamp(Math.round(next), 1, 100) : 1);
-              }}
-            />
+            <NumberInput value={count} min={1} max={100} step={1} onChange={(next) => { const n=Number(next); setCount(Number.isFinite(n) ? clamp(Math.round(n), 1, 100) : 1); }} />
             <span className="input-suffix">件</span>
           </div>
           <p className="field-hint">1件から100件まで指定できます。</p>

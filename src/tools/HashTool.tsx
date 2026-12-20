@@ -7,6 +7,7 @@ import {
   Placeholder,
   RunBar,
   SegmentedControl,
+  Textarea,
 } from '../components/ui';
 import { useCopy } from '../hooks/useCopy';
 import { useRunHotkey } from '../hooks/useHotkeys';
@@ -82,16 +83,13 @@ export default function HashTool() {
           </label>
           <span className="field-meta">入力 {inputBytes.toLocaleString('ja-JP')} バイト</span>
         </div>
-        <textarea
-          id="hash-input"
-          className="textarea"
-          rows={7}
+        <Textarea rows={7}
           placeholder="ハッシュ値を計算したいテキストを入力してください。"
           value={input}
-          onChange={(event) => {
+          onChange={(next) => {
             runRef.current += 1;
             setLoading(false);
-            setInput(event.target.value);
+            setInput(next);
           }}
           spellCheck={false}
         />

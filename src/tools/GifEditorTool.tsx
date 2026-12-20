@@ -1,6 +1,15 @@
 import { ArrowDown, ArrowUp, Copy, Download, Film, Play, Trash2, Upload } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ErrorBanner, OutputPanel, Placeholder, RunBar, SegmentedControl, Spinner } from '../components/ui';
+import {
+  ErrorBanner,
+  OutputPanel,
+  Placeholder,
+  RunBar,
+  SegmentedControl,
+  Spinner,
+  CustomSlider,
+  NumberInput,
+} from '../components/ui';
 import { useToast } from '../context/ToastContext';
 import { downloadBlob } from '../lib/download';
 import { formatBytes, stripExtension } from '../lib/format';
@@ -214,21 +223,21 @@ export default function GifEditorTool() {
                 <label htmlFor="gif-width" className="field-label">幅</label>
                 <span className="field-value">{width}px</span>
               </div>
-              <input id="gif-width" type="number" className="input" min={1} max={16384} value={width} onChange={(event) => { setWidth(Number(event.target.value)); runRef.current += 1; setResult(null); }} />
+              <NumberInput min={1} max={16384} value={width} onChange={(next) => { setWidth(Number(next)); runRef.current += 1; setResult(null); }} />
             </div>
             <div className="field">
               <div className="field-head">
                 <label htmlFor="gif-height" className="field-label">高さ</label>
                 <span className="field-value">{height}px</span>
               </div>
-              <input id="gif-height" type="number" className="input" min={1} max={16384} value={height} onChange={(event) => { setHeight(Number(event.target.value)); runRef.current += 1; setResult(null); }} />
+              <NumberInput min={1} max={16384} value={height} onChange={(next) => { setHeight(Number(next)); runRef.current += 1; setResult(null); }} />
             </div>
             <div className="field">
               <div className="field-head">
                 <label htmlFor="gif-speed" className="field-label">再生速度</label>
                 <span className="field-value">{speed.toFixed(2)}×</span>
               </div>
-              <input id="gif-speed" type="range" className="range" min={0.25} max={4} step={0.05} value={speed} onChange={(event) => { setSpeed(Number(event.target.value)); runRef.current += 1; setResult(null); }} />
+              <CustomSlider min={0.25} max={4} step={0.05} value={speed} onChange={(next) => { setSpeed(Number(next)); runRef.current += 1; setResult(null); }} />
             </div>
             <div className="field">
               <div className="field-head">
@@ -241,7 +250,7 @@ export default function GifEditorTool() {
                 ariaLabel="ループ設定"
               />
               {loopMode === 'count' ? (
-                <input id="gif-loop-count" type="number" className="input" min={0} max={65535} value={loopCount} onChange={(event) => { setLoopCount(Number(event.target.value)); runRef.current += 1; setResult(null); }} />
+                <NumberInput min={0} max={65535} value={loopCount} onChange={(next) => { setLoopCount(Number(next)); runRef.current += 1; setResult(null); }} />
               ) : null}
             </div>
           </div>
@@ -262,14 +271,11 @@ export default function GifEditorTool() {
                   </div>
                   <label className="gif-frame-delay">
                     <span>表示時間</span>
-                    <input
-                      type="number"
-                      className="input"
-                      min={20}
+                    <NumberInput min={20}
                       max={60000}
                       step={10}
                       value={frame.delay}
-                      onChange={(event) => updateFrame(frame.id, { delay: Math.max(20, Number(event.target.value) || 20) })}
+                      onChange={(next) => updateFrame(frame.id, { delay: Math.max(20, Number(next) || 20) })}
                     />
                     <span>ms</span>
                   </label>

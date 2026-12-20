@@ -2,7 +2,15 @@ import { Download, Image as ImageIcon, Layers, Plus, Trash2 } from 'lucide-react
 import { useRef, useState } from 'react';
 import { FileDropzone } from '../components/FileDropzone';
 import { ImagePreviewCard } from '../components/ImagePreviewCard';
-import { ErrorBanner, OutputPanel, Placeholder, RunBar, SegmentedControl, Spinner } from '../components/ui';
+import {
+  CustomSlider,
+  ErrorBanner,
+  OutputPanel,
+  Placeholder,
+  RunBar,
+  SegmentedControl,
+  Spinner,
+} from '../components/ui';
 import { useToast } from '../context/ToastContext';
 import { useRunHotkey } from '../hooks/useHotkeys';
 import { useImageFile } from '../hooks/useImageFile';
@@ -216,7 +224,7 @@ export default function ImageBlurTool() {
             <label htmlFor="blur-amount" className="field-label">強さ</label>
             <span className="field-value">{amount}</span>
           </div>
-          <input id="blur-amount" type="range" className="range" min={1} max={20} step={1} value={amount} disabled={working} onChange={(event) => { setAmount(Number(event.target.value)); invalidate(); }} />
+          <CustomSlider min={1} max={20} step={1} value={amount} disabled={working} onChange={(next) => { setAmount(next); invalidate(); }} />
         </div>
         <div className="field">
           <span className="field-label">適用範囲</span>
@@ -253,27 +261,27 @@ export default function ImageBlurTool() {
               </div>
               <div className="field">
                 <div className="field-head"><span className="field-label">横位置</span><span className="field-value">{draftX}%</span></div>
-                <input type="range" className="range" min={0} max={100} value={draftX} onChange={(event) => setDraftX(Number(event.target.value))} />
+                <CustomSlider min={0} max={100} value={draftX} onChange={setDraftX} />
               </div>
               <div className="field">
                 <div className="field-head"><span className="field-label">縦位置</span><span className="field-value">{draftY}%</span></div>
-                <input type="range" className="range" min={0} max={100} value={draftY} onChange={(event) => setDraftY(Number(event.target.value))} />
+                <CustomSlider min={0} max={100} value={draftY} onChange={setDraftY} />
               </div>
               {draftShape === 'rect' ? (
                 <>
                   <div className="field">
                     <div className="field-head"><span className="field-label">幅</span><span className="field-value">{draftW}%</span></div>
-                    <input type="range" className="range" min={1} max={100} value={draftW} onChange={(event) => setDraftW(Number(event.target.value))} />
+                    <CustomSlider min={1} max={100} value={draftW} onChange={setDraftW} />
                   </div>
                   <div className="field">
                     <div className="field-head"><span className="field-label">高さ</span><span className="field-value">{draftH}%</span></div>
-                    <input type="range" className="range" min={1} max={100} value={draftH} onChange={(event) => setDraftH(Number(event.target.value))} />
+                    <CustomSlider min={1} max={100} value={draftH} onChange={setDraftH} />
                   </div>
                 </>
               ) : (
                 <div className="field">
                   <div className="field-head"><span className="field-label">半径</span><span className="field-value">{draftR}%</span></div>
-                  <input type="range" className="range" min={1} max={100} value={draftR} onChange={(event) => setDraftR(Number(event.target.value))} />
+                  <CustomSlider min={1} max={100} value={draftR} onChange={setDraftR} />
                 </div>
               )}
             </div>

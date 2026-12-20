@@ -1,6 +1,14 @@
 import { AlignLeft, Download } from 'lucide-react';
 import { useState } from 'react';
-import { CopyButton, ErrorBanner, OutputPanel, Placeholder, RunBar, SwitchRow } from '../components/ui';
+import {
+  CopyButton,
+  ErrorBanner,
+  OutputPanel,
+  Placeholder,
+  RunBar,
+  SwitchRow,
+  Textarea,
+} from '../components/ui';
 import { useCopy } from '../hooks/useCopy';
 import { useRunHotkey } from '../hooks/useHotkeys';
 import { downloadText } from '../lib/download';
@@ -76,13 +84,10 @@ export default function TextFormatterTool() {
           </label>
           <span className="field-meta">元のテキストは変更されません</span>
         </div>
-        <textarea
-          id="text-formatter-input"
-          className="textarea"
-          rows={8}
+        <Textarea rows={8}
           placeholder={'整形したいテキストを貼り付けてください。\n\n例: 余分な空白や空行、重複した行を含むテキスト'}
           value={text}
-          onChange={(event) => setText(event.target.value)}
+          onChange={(next) => setText(next)}
         />
       </div>
 
@@ -142,10 +147,7 @@ export default function TextFormatterTool() {
                     : '文字数は変わりません'}
               </span>
             </div>
-            <textarea
-              readOnly
-              className="textarea textarea--mono"
-              rows={9}
+            <Textarea rows={9}
               value={result.output}
               aria-label="整形結果"
             />

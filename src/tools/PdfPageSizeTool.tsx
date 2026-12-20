@@ -1,7 +1,14 @@
 import { Download, FileCog } from 'lucide-react';
 import { useState } from 'react';
 import { PdfComparePreview, PdfDropzone } from '../components/PdfToolParts';
-import { ErrorBanner, OutputPanel, RunBar, SegmentedControl, Spinner } from '../components/ui';
+import {
+  ErrorBanner,
+  OutputPanel,
+  RunBar,
+  SegmentedControl,
+  Spinner,
+  NumberInput,
+} from '../components/ui';
 import { useToast } from '../context/ToastContext';
 import { usePdfFile } from '../hooks/usePdfFile';
 import { downloadBlob } from '../lib/download';
@@ -127,17 +134,13 @@ export default function PdfPageSizeTool() {
             </label>
             <span className="field-value">mm</span>
           </div>
-          <input
-            id="pdf-layout-margin"
-            type="number"
-            className="input"
-            min={0}
+          <NumberInput min={0}
             max={200}
             step={1}
             value={marginMm}
             disabled={processing}
-            onChange={(event) => {
-              setMarginMm(event.target.value);
+            onChange={(next) => {
+              setMarginMm(String(next));
               setResult(null);
             }}
           />
@@ -171,17 +174,13 @@ export default function PdfPageSizeTool() {
                 </label>
                 <span className="field-value">mm</span>
               </div>
-              <input
-                id="pdf-layout-width"
-                type="number"
-                className="input"
-                min={10}
+              <NumberInput min={10}
                 max={2000}
                 step={1}
                 value={customWidth}
                 disabled={processing}
-                onChange={(event) => {
-                  setCustomWidth(event.target.value);
+                onChange={(next) => {
+                  setCustomWidth(String(next));
                   setResult(null);
                 }}
               />
@@ -193,17 +192,13 @@ export default function PdfPageSizeTool() {
                 </label>
                 <span className="field-value">mm</span>
               </div>
-              <input
-                id="pdf-layout-height"
-                type="number"
-                className="input"
-                min={10}
+              <NumberInput min={10}
                 max={2000}
                 step={1}
                 value={customHeight}
                 disabled={processing}
-                onChange={(event) => {
-                  setCustomHeight(event.target.value);
+                onChange={(next) => {
+                  setCustomHeight(String(next));
                   setResult(null);
                 }}
               />

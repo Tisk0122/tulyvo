@@ -2,7 +2,17 @@ import { Download, Image as ImageIcon, ImageDown } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { FileDropzone } from '../components/FileDropzone';
 import { ImagePreviewCard } from '../components/ImagePreviewCard';
-import { ErrorBanner, OutputPanel, Placeholder, RunBar, SegmentedControl, Spinner } from '../components/ui';
+import {
+  CustomColorPicker,
+  CustomSlider,
+  ErrorBanner,
+  NumberInput,
+  OutputPanel,
+  Placeholder,
+  RunBar,
+  SegmentedControl,
+  Spinner,
+} from '../components/ui';
 import { useToast } from '../context/ToastContext';
 import { useRunHotkey } from '../hooks/useHotkeys';
 import { useImageFile } from '../hooks/useImageFile';
@@ -231,16 +241,13 @@ export default function ImageCompressTool() {
               <label htmlFor="compress-quality" className="field-label">画質</label>
               <span className="field-value">{isLossy ? `${quality}%` : '—'}</span>
             </div>
-            <input
-              id="compress-quality"
-              type="range"
-              className="range"
+            <CustomSlider
               min={10}
               max={100}
               step={1}
               value={quality}
               disabled={!isLossy || processing}
-              onChange={(event) => { invalidateRun(); setQuality(Number(event.target.value)); setResult(null); setRunError(null); }}
+              onChange={(next) => { invalidateRun(); setQuality(next); setResult(null); setRunError(null); }}
             />
           </div>
         ) : (
@@ -249,16 +256,12 @@ export default function ImageCompressTool() {
               <label htmlFor="compress-target" className="field-label">目標ファイルサイズ</label>
               <span className="field-value">KB</span>
             </div>
-            <input
-              id="compress-target"
-              type="number"
-              className="input"
+            <NumberInput
+              value={Number(targetKb) || 0}
               min={1}
               step={1}
-              placeholder="例: 200"
-              value={targetKb}
               disabled={processing}
-              onChange={(event) => { invalidateRun(); setTargetKb(event.target.value); setResult(null); setRunError(null); }}
+              onChange={(next) => { invalidateRun(); setTargetKb(String(next)); setResult(null); setRunError(null); }}
             />
             <p className="field-hint">指定サイズを必ず達成できるとは限りません。結果に達成状況を表示します。</p>
           </div>
@@ -266,7 +269,7 @@ export default function ImageCompressTool() {
         {effectiveMime === 'image/jpeg' ? (
           <div className="field">
             <label htmlFor="compress-bg" className="field-label">JPEG背景色</label>
-            <input id="compress-bg" type="color" value={bgColor} disabled={processing} onChange={(event) => { invalidateRun(); setBgColor(event.target.value); setResult(null); }} />
+            <CustomColorPicker value={bgColor} onChange={(next) => { invalidateRun(); setBgColor(next); setResult(null); }} />
           </div>
         ) : null}
         <div className="field">

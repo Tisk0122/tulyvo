@@ -9,6 +9,7 @@ import {
   SegmentedControl,
   SelectField,
   Spinner,
+  Textarea,
 } from '../components/ui';
 import { useToast } from '../context/ToastContext';
 import { useRunHotkey } from '../hooks/useHotkeys';
@@ -125,14 +126,11 @@ export default function QrCodeTool() {
           </label>
           <span className="field-meta">最大 {formatNumber(MAX_QR_BYTES)} バイト</span>
         </div>
-        <textarea
-          id="qr-input"
-          className="textarea"
-          rows={5}
+        <Textarea rows={5}
           placeholder={'QRコードにしたいテキストやURLを入力してください。\n例: https://example.com/page'}
           value={input}
-          onChange={(event) => {
-            setInput(event.target.value);
+          onChange={(next) => {
+            setInput(next);
             clearResultState();
           }}
           spellCheck={false}

@@ -1,6 +1,13 @@
 import { CaseSensitive, Check, Download } from 'lucide-react';
 import { useState } from 'react';
-import { CopyButton, ErrorBanner, OutputPanel, Placeholder, RunBar } from '../components/ui';
+import {
+  CopyButton,
+  ErrorBanner,
+  OutputPanel,
+  Placeholder,
+  RunBar,
+  Textarea,
+} from '../components/ui';
 import { useCopy } from '../hooks/useCopy';
 import { useRunHotkey } from '../hooks/useHotkeys';
 import { downloadText } from '../lib/download';
@@ -54,13 +61,10 @@ export default function CaseConverterTool() {
         <label htmlFor="case-converter-input" className="field-label">
           テキスト
         </label>
-        <textarea
-          id="case-converter-input"
-          className="textarea"
-          rows={6}
+        <Textarea rows={6}
           placeholder="変換したいテキストを入力してください。例: user profile settings"
           value={text}
-          onChange={(event) => setText(event.target.value)}
+          onChange={(next) => setText(next)}
         />
       </div>
 
@@ -117,10 +121,7 @@ export default function CaseConverterTool() {
         }
       >
         {output !== null ? (
-          <textarea
-            readOnly
-            className="textarea textarea--mono"
-            rows={6}
+          <Textarea rows={6}
             value={output}
             aria-label="変換結果"
           />

@@ -1,7 +1,14 @@
 import { Download, Maximize2 } from 'lucide-react';
 import { useState } from 'react';
 import { PdfComparePreview, PdfDropzone } from '../components/PdfToolParts';
-import { ErrorBanner, OutputPanel, RunBar, SegmentedControl, Spinner } from '../components/ui';
+import {
+  ErrorBanner,
+  NumberInput,
+  OutputPanel,
+  RunBar,
+  SegmentedControl,
+  Spinner,
+} from '../components/ui';
 import { useToast } from '../context/ToastContext';
 import { usePdfFile } from '../hooks/usePdfFile';
 import { downloadBlob } from '../lib/download';
@@ -94,20 +101,7 @@ export default function PdfScaleTool() {
             </label>
             <span className="field-value">{scalePercent}%</span>
           </div>
-          <input
-            id="pdf-scale-percent"
-            type="number"
-            className="input"
-            min={10}
-            max={400}
-            step={1}
-            value={scalePercent}
-            disabled={processing}
-            onChange={(event) => {
-              setScalePercent(event.target.value);
-              setResult(null);
-            }}
-          />
+          <NumberInput value={Number(scalePercent) || 100} min={10} max={400} step={1} disabled={processing} onChange={(next) => { setScalePercent(String(next)); setResult(null); }} />
           <div className="pdf-range-row" style={{ marginTop: 8 }}>
             {PRESETS.map((preset) => (
               <button

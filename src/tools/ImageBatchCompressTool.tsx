@@ -1,6 +1,15 @@
 import { Download, Image as ImageIcon, ImageDown, Trash2 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { ErrorBanner, OutputPanel, Placeholder, RunBar, SegmentedControl, Spinner } from '../components/ui';
+import {
+  CustomSlider,
+  ErrorBanner,
+  OutputPanel,
+  Placeholder,
+  RunBar,
+  SegmentedControl,
+  Spinner,
+  NumberInput,
+} from '../components/ui';
 import { useToast } from '../context/ToastContext';
 import { downloadBlob } from '../lib/download';
 import { formatBytes, formatPercent, stripExtension } from '../lib/format';
@@ -234,7 +243,7 @@ export default function ImageBatchCompressTool() {
               <label htmlFor="batch-compress-quality" className="field-label">画質</label>
               <span className="field-value">{quality}%</span>
             </div>
-            <input id="batch-compress-quality" type="range" className="range" min={10} max={100} step={1} value={quality} onChange={(event) => setQuality(Number(event.target.value))} />
+            <CustomSlider min={10} max={100} step={1} value={quality} onChange={(next) => setQuality(next)} />
           </div>
         ) : (
           <div className="field">
@@ -242,7 +251,7 @@ export default function ImageBatchCompressTool() {
               <label htmlFor="batch-compress-target" className="field-label">目標ファイルサイズ</label>
               <span className="field-value">KB</span>
             </div>
-            <input id="batch-compress-target" type="number" className="input" min={1} step={1} placeholder="例: 200" value={targetKb} onChange={(event) => setTargetKb(event.target.value)} />
+            <NumberInput min={1} step={1} placeholder="例: 200" value={targetKb} onChange={(next) => setTargetKb(String(next))} />
             <p className="field-hint">全ファイルに同じ目標サイズを適用します。達成できない場合も結果に表示します。</p>
           </div>
         )}

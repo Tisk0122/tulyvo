@@ -2,7 +2,15 @@ import { Crop, Download, Image as ImageIcon } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { FileDropzone } from '../components/FileDropzone';
 import { ImagePreviewCard } from '../components/ImagePreviewCard';
-import { ErrorBanner, OutputPanel, Placeholder, RunBar, SegmentedControl, Spinner } from '../components/ui';
+import {
+  ErrorBanner,
+  OutputPanel,
+  Placeholder,
+  RunBar,
+  SegmentedControl,
+  Spinner,
+  NumberInput,
+} from '../components/ui';
 import { useToast } from '../context/ToastContext';
 import { useRunHotkey } from '../hooks/useHotkeys';
 import { useImageFile } from '../hooks/useImageFile';
@@ -136,7 +144,7 @@ export default function ImageCropTool() {
           ].map((item) => (
             <div className="field" key={item.label}>
               <label className="field-label field-label--sub">{item.label}</label>
-              <input type="number" className="input input--mono" min={0} value={item.value} disabled={!meta || working} onChange={(e) => { item.set(e.target.value); runRef.current += 1; setResult(null); }} />
+              <NumberInput min={0} value={item.value} disabled={!meta || working} onChange={(next) => { item.set(String(next)); runRef.current += 1; setResult(null); }} />
             </div>
           ))}
         </div>

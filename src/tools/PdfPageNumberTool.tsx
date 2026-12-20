@@ -1,7 +1,17 @@
 import { Download, Hash } from 'lucide-react';
 import { useState } from 'react';
 import { PdfComparePreview, PdfDropzone } from '../components/PdfToolParts';
-import { ErrorBanner, OutputPanel, RunBar, SelectField, Spinner } from '../components/ui';
+import {
+  CustomCheckbox,
+  CustomColorPicker,
+  CustomSlider,
+  ErrorBanner,
+  NumberInput,
+  OutputPanel,
+  RunBar,
+  SelectField,
+  Spinner,
+} from '../components/ui';
 import { useToast } from '../context/ToastContext';
 import { usePdfFile } from '../hooks/usePdfFile';
 import { downloadBlob } from '../lib/download';
@@ -125,19 +135,7 @@ export default function PdfPageNumberTool() {
           <label htmlFor="pdf-number-start" className="field-label">
             開始番号
           </label>
-          <input
-            id="pdf-number-start"
-            type="number"
-            className="input"
-            min={0}
-            step={1}
-            value={start}
-            disabled={processing}
-            onChange={(event) => {
-              setStart(event.target.value);
-              setResult(null);
-            }}
-          />
+          <NumberInput value={Number(start) || 0} min={0} step={1} disabled={processing} onChange={(next) => { setStart(String(next)); setResult(null); }} />
           <p className="field-hint">最初の番号を指定します。表紙を除外した場合、2ページ目からこの番号が付きます。</p>
         </div>
         <SelectField
@@ -159,34 +157,12 @@ export default function PdfPageNumberTool() {
           <label htmlFor="pdf-number-size" className="field-label">
             フォントサイズ（4〜200）
           </label>
-          <input
-            id="pdf-number-size"
-            type="number"
-            className="input"
-            min={4}
-            max={200}
-            step={1}
-            value={fontSize}
-            disabled={processing}
-            onChange={(event) => {
-              setFontSize(event.target.value);
-              setResult(null);
-            }}
-          />
+          <NumberInput value={Number(fontSize) || 4} min={4} max={200} step={1} disabled={processing} onChange={(next) => { setFontSize(String(next)); setResult(null); }} />
         </div>
         <div className="field">
           <span className="field-label">文字色</span>
           <div className="pdf-color-row">
-            <input
-              type="color"
-              value={color}
-              disabled={processing}
-              aria-label="ページ番号の文字色"
-              onChange={(event) => {
-                setColor(event.target.value);
-                setResult(null);
-              }}
-            />
+            <CustomColorPicker value={color} onChange={(next) => { setColor(next); setResult(null); }} />
             <span className="pdf-color-value">{color.toUpperCase()}</span>
           </div>
         </div>
@@ -215,20 +191,7 @@ export default function PdfPageNumberTool() {
             </label>
             <span className="field-value">{opacity}%</span>
           </div>
-          <input
-            id="pdf-number-opacity"
-            type="range"
-            className="range"
-            min={0}
-            max={100}
-            step={1}
-            value={opacity}
-            disabled={processing}
-            onChange={(event) => {
-              setOpacity(Number(event.target.value));
-              setResult(null);
-            }}
-          />
+          <CustomSlider min={0} max={100} step={1} value={opacity} disabled={processing} onChange={(next) => { setOpacity(next); setResult(null); }} />
         </div>
         <div className="field">
           <div className="field-head">
@@ -237,34 +200,12 @@ export default function PdfPageNumberTool() {
             </label>
             <span className="field-value">{rotation}°</span>
           </div>
-          <input
-            id="pdf-number-rotation"
-            type="range"
-            className="range"
-            min={-180}
-            max={180}
-            step={1}
-            value={rotation}
-            disabled={processing}
-            onChange={(event) => {
-              setRotation(Number(event.target.value));
-              setResult(null);
-            }}
-          />
+          <CustomSlider min={-180} max={180} step={1} value={rotation} disabled={processing} onChange={(next) => { setRotation(next); setResult(null); }} />
         </div>
         <div className="field">
           <span className="field-label">表紙の扱い</span>
           <label className="icon-size-option">
-            <input
-              type="checkbox"
-              checked={skipFirst}
-              disabled={processing}
-              onChange={(event) => {
-                setSkipFirst(event.target.checked);
-                setResult(null);
-              }}
-            />
-            表紙（1ページ目）を番号対象から除外
+            <CustomCheckbox checked={skipFirst} disabled={processing} onChange={(next) => { setSkipFirst(next); setResult(null); }} label="表紙（1ページ目）を番号対象から除外" />
           </label>
         </div>
       </div>

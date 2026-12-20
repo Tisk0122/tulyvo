@@ -1,7 +1,17 @@
 import { Download, Image as ImageIcon } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { PdfDropzone } from '../components/PdfToolParts';
-import { ErrorBanner, OutputPanel, Placeholder, RunBar, SegmentedControl, Spinner } from '../components/ui';
+import {
+  ErrorBanner,
+  OutputPanel,
+  Placeholder,
+  RunBar,
+  SegmentedControl,
+  Spinner,
+  TextInput,
+  CustomSlider,
+  NumberInput,
+} from '../components/ui';
 import { useToast } from '../context/ToastContext';
 import { usePdfFile } from '../hooks/usePdfFile';
 import { downloadBlob } from '../lib/download';
@@ -186,14 +196,11 @@ export default function PdfRasterTool({ fixedFormat }: PdfRasterToolProps) {
           <label htmlFor="pdf-raster-range" className="field-label">
             変換するページ（空欄なら全ページ）
           </label>
-          <input
-            id="pdf-raster-range"
-            className="input input--mono"
-            value={pageRange}
+          <TextInput value={pageRange}
             disabled={processing}
             placeholder="例: 1-3,5"
-            onChange={(event) => {
-              setPageRange(event.target.value);
+            onChange={(next) => {
+              setPageRange(next);
               clearResult();
             }}
           />
@@ -206,17 +213,13 @@ export default function PdfRasterTool({ fixedFormat }: PdfRasterToolProps) {
             </label>
             <span className="field-value">{scale}x（約{Math.round(scale * 72)}dpi）</span>
           </div>
-          <input
-            id="pdf-raster-scale"
-            type="range"
-            className="range"
-            min={1}
+          <CustomSlider min={1}
             max={4}
             step={0.5}
             value={scale}
             disabled={processing}
-            onChange={(event) => {
-              setScale(Number(event.target.value));
+            onChange={(next) => {
+              setScale(Number(next));
               clearResult();
             }}
           />
@@ -230,17 +233,13 @@ export default function PdfRasterTool({ fixedFormat }: PdfRasterToolProps) {
               </label>
               <span className="field-value">{quality}%</span>
             </div>
-            <input
-              id="pdf-raster-quality"
-              type="range"
-              className="range"
-              min={30}
+            <NumberInput min={30}
               max={100}
               step={1}
               value={quality}
               disabled={processing}
-              onChange={(event) => {
-                setQuality(Number(event.target.value));
+              onChange={(next) => {
+                setQuality(Number(next));
                 clearResult();
               }}
             />

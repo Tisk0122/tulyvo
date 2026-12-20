@@ -1,7 +1,15 @@
 import { Download, FileText, Scissors } from 'lucide-react';
 import { useState } from 'react';
 import { PdfBytesPreview, PdfDropzone } from '../components/PdfToolParts';
-import { ErrorBanner, OutputPanel, Placeholder, RunBar, SegmentedControl, Spinner } from '../components/ui';
+import {
+  ErrorBanner,
+  OutputPanel,
+  Placeholder,
+  RunBar,
+  SegmentedControl,
+  Spinner,
+  TextInput,
+} from '../components/ui';
 import { useToast } from '../context/ToastContext';
 import { usePdfFile } from '../hooks/usePdfFile';
 import { downloadBlob } from '../lib/download';
@@ -179,17 +187,7 @@ export default function PdfSplitTool() {
           <label htmlFor="pdf-split-input" className="field-label">
             {inputLabel}
           </label>
-          <input
-            id="pdf-split-input"
-            className="input input--mono"
-            value={input}
-            disabled={processing}
-            placeholder={inputPlaceholder}
-            onChange={(event) => {
-              setInput(event.target.value);
-              clearResult();
-            }}
-          />
+          <TextInput value={input} onChange={(value) => { setInput(value); clearResult(); }} placeholder={inputPlaceholder} disabled={processing} />
           <p className="field-hint">ページ番号は1から始まります。「1-3,5」のようにカンマ区切りで指定してください。</p>
         </div>
       ) : null}

@@ -1,7 +1,14 @@
 import { Download } from 'lucide-react';
 import { useState } from 'react';
 import { PdfComparePreview, PdfDropzone } from '../components/PdfToolParts';
-import { ErrorBanner, OutputPanel, RunBar, SegmentedControl, Spinner } from '../components/ui';
+import {
+  ErrorBanner,
+  OutputPanel,
+  RunBar,
+  SegmentedControl,
+  Spinner,
+  TextInput,
+} from '../components/ui';
 import { useToast } from '../context/ToastContext';
 import { usePdfFile } from '../hooks/usePdfFile';
 import { downloadBlob } from '../lib/download';
@@ -129,17 +136,7 @@ export default function PdfRotateTool() {
             <label htmlFor="pdf-rotate-pages" className="field-label">
               回転するページ（例: 1-3,5）
             </label>
-            <input
-              id="pdf-rotate-pages"
-              className="input input--mono"
-              value={customInput}
-              disabled={processing}
-              placeholder="1-3,5"
-              onChange={(event) => {
-                setCustomInput(event.target.value);
-                setResult(null);
-              }}
-            />
+            <TextInput value={customInput} onChange={(value) => { setCustomInput(value); setResult(null); }} placeholder="1-3,5" disabled={processing} />
             <p className="field-hint">ページ番号は1から始まります。カンマ区切りで指定してください。</p>
           </div>
         ) : null}

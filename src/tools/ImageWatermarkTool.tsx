@@ -2,7 +2,17 @@ import { Download, Image as ImageIcon, ImagePlus, Trash2, Type, Upload } from 'l
 import { useEffect, useRef, useState } from 'react';
 import { FileDropzone } from '../components/FileDropzone';
 import { ImagePreviewCard } from '../components/ImagePreviewCard';
-import { ErrorBanner, OutputPanel, Placeholder, RunBar, SegmentedControl, Spinner } from '../components/ui';
+import {
+  CustomColorPicker,
+  CustomSlider,
+  ErrorBanner,
+  OutputPanel,
+  Placeholder,
+  RunBar,
+  SegmentedControl,
+  Spinner,
+  TextInput,
+} from '../components/ui';
 import { useToast } from '../context/ToastContext';
 import { useRunHotkey } from '../hooks/useHotkeys';
 import { useImageFile } from '../hooks/useImageFile';
@@ -319,7 +329,7 @@ export default function ImageWatermarkTool() {
         {mode === 'text' ? (
           <div className="field">
             <label htmlFor="watermark-text" className="field-label">テキスト</label>
-            <input id="watermark-text" type="text" className="input" value={text} disabled={working} onChange={(event) => { setText(event.target.value); invalidate(); }} />
+            <TextInput value={text} onChange={(next) => { setText(next); invalidate(); }} disabled={working} />
           </div>
         ) : (
           <div className="field">
@@ -347,7 +357,7 @@ export default function ImageWatermarkTool() {
             <label htmlFor="watermark-opacity" className="field-label">透明度</label>
             <span className="field-value">{opacity}%</span>
           </div>
-          <input id="watermark-opacity" type="range" className="range" min={0} max={100} step={1} value={opacity} disabled={working} onChange={(event) => { setOpacity(Number(event.target.value)); invalidate(); }} />
+          <CustomSlider min={0} max={100} step={1} value={opacity} disabled={working} onChange={(next) => { setOpacity(next); invalidate(); }} />
         </div>
         {mode === 'text' ? (
           <>
@@ -356,11 +366,11 @@ export default function ImageWatermarkTool() {
                 <label htmlFor="watermark-size" className="field-label">文字サイズ</label>
                 <span className="field-value">{fontSize}px</span>
               </div>
-              <input id="watermark-size" type="range" className="range" min={8} max={256} step={1} value={fontSize} disabled={working} onChange={(event) => { setFontSize(Number(event.target.value)); invalidate(); }} />
+              <CustomSlider min={8} max={256} step={1} value={fontSize} disabled={working} onChange={(next) => { setFontSize(next); invalidate(); }} />
             </div>
             <div className="field">
               <label htmlFor="watermark-color" className="field-label">文字色</label>
-              <input id="watermark-color" type="color" value={color} disabled={working} onChange={(event) => { setColor(event.target.value); invalidate(); }} />
+              <CustomColorPicker value={color} onChange={(next) => { setColor(next); invalidate(); }} />
             </div>
           </>
         ) : (
@@ -369,7 +379,7 @@ export default function ImageWatermarkTool() {
               <label htmlFor="watermark-logo-size" className="field-label">ロゴサイズ</label>
               <span className="field-value">{logoSize}%</span>
             </div>
-            <input id="watermark-logo-size" type="range" className="range" min={5} max={80} step={1} value={logoSize} disabled={working} onChange={(event) => { setLogoSize(Number(event.target.value)); invalidate(); }} />
+            <CustomSlider min={5} max={80} step={1} value={logoSize} disabled={working} onChange={(next) => { setLogoSize(next); invalidate(); }} />
           </div>
         )}
         <div className="field">
@@ -377,14 +387,14 @@ export default function ImageWatermarkTool() {
             <label htmlFor="watermark-rotation" className="field-label">回転</label>
             <span className="field-value">{rotation}°</span>
           </div>
-          <input id="watermark-rotation" type="range" className="range" min={-180} max={180} step={1} value={rotation} disabled={working} onChange={(event) => { setRotation(Number(event.target.value)); invalidate(); }} />
+          <CustomSlider min={-180} max={180} step={1} value={rotation} disabled={working} onChange={(next) => { setRotation(next); invalidate(); }} />
         </div>
         <div className="field">
           <div className="field-head">
             <label htmlFor="watermark-padding" className="field-label">余白</label>
             <span className="field-value">{padding}px</span>
           </div>
-          <input id="watermark-padding" type="range" className="range" min={0} max={200} step={1} value={padding} disabled={working} onChange={(event) => { setPadding(Number(event.target.value)); invalidate(); }} />
+          <CustomSlider min={0} max={200} step={1} value={padding} disabled={working} onChange={(next) => { setPadding(next); invalidate(); }} />
         </div>
         <div className="field">
           <span className="field-label">出力形式</span>

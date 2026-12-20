@@ -2,7 +2,16 @@ import { Download, Image as ImageIcon, SlidersHorizontal } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { FileDropzone } from '../components/FileDropzone';
 import { ImagePreviewCard } from '../components/ImagePreviewCard';
-import { ErrorBanner, OutputPanel, Placeholder, RunBar, SegmentedControl, Spinner, SwitchRow } from '../components/ui';
+import {
+  CustomSlider,
+  ErrorBanner,
+  OutputPanel,
+  Placeholder,
+  RunBar,
+  SegmentedControl,
+  Spinner,
+  SwitchRow,
+} from '../components/ui';
 import { useToast } from '../context/ToastContext';
 import { useRunHotkey } from '../hooks/useHotkeys';
 import { useImageFile } from '../hooks/useImageFile';
@@ -105,7 +114,7 @@ export default function ImageFilterTool() {
         <label className="field-label">{label}</label>
         <span className="field-value">{value}{suffix}</span>
       </div>
-      <input type="range" className="range" min={min} max={max} step={1} value={value} disabled={!meta || working} onChange={(e) => { set(Number(e.target.value)); runRef.current += 1; setResult(null); }} />
+      <CustomSlider min={min} max={max} step={1} value={value} disabled={!meta || working} onChange={(next) => { set(next); runRef.current += 1; setResult(null); }} />
     </div>
   );
 

@@ -7,6 +7,7 @@ import {
   Placeholder,
   RunBar,
   SegmentedControl,
+  Textarea,
 } from '../components/ui';
 import { useCopy } from '../hooks/useCopy';
 import { useRunHotkey } from '../hooks/useHotkeys';
@@ -142,13 +143,10 @@ export default function UrlTool() {
           </label>
           <span className="field-meta">{mode === 'parse' ? 'クエリ文字列だけでも可' : 'UTF-8対応'}</span>
         </div>
-        <textarea
-          id="url-input"
-          className="textarea textarea--mono"
-          rows={5}
+        <Textarea rows={5}
           placeholder={PLACEHOLDERS[mode]}
           value={input}
-          onChange={(event) => setInput(event.target.value)}
+          onChange={(next) => setInput(next)}
           spellCheck={false}
         />
         <p className="field-hint">{urlModeHint(mode, urlMode)}</p>
@@ -268,10 +266,7 @@ export default function UrlTool() {
           }
         >
           {output !== null ? (
-            <textarea
-              readOnly
-              className="textarea textarea--mono"
-              rows={6}
+            <Textarea rows={6}
               value={output}
               aria-label="変換結果"
             />

@@ -1,6 +1,17 @@
 import { Download, Image as ImageIcon, Layers, RefreshCw, Trash2, Upload } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { ErrorBanner, OutputPanel, Placeholder, RunBar, SegmentedControl, SelectField, Spinner } from '../components/ui';
+import {
+  CustomSlider,
+  ErrorBanner,
+  OutputPanel,
+  Placeholder,
+  RunBar,
+  SegmentedControl,
+  SelectField,
+  Spinner,
+  CustomColorPicker,
+  NumberInput,
+} from '../components/ui';
 import { useToast } from '../context/ToastContext';
 import { downloadBlob } from '../lib/download';
 import { formatBytes, formatPercent, stripExtension } from '../lib/format';
@@ -331,29 +342,26 @@ export default function ImageBatchConvertTool() {
                     </SelectField>
                     <label className="field">
                       <span className="field-label">品質 {item.quality}%</span>
-                      <input
-                        type="range"
-                        className="range"
-                        min={10}
+                      <NumberInput min={10}
                         max={100}
                         step={1}
                         value={item.quality}
                         disabled={item.status === 'processing' || ['image/png', 'image/bmp', 'image/tiff', 'image/x-icon', 'image/gif'].includes(item.targetMime)}
-                        onChange={(event) => updateItem(item.id, { quality: Number(event.target.value) })}
+                        onChange={(next) => updateItem(item.id, { quality: Number(next) })}
                       />
                     </label>
                     <label className="field">
                       <span className="field-label">幅（px）</span>
-                      <input type="number" className="input" min={1} max={16384} placeholder="元のサイズ" value={item.resizeWidth} disabled={item.status === 'processing'} onChange={(event) => updateItem(item.id, { resizeWidth: event.target.value })} />
+                      <NumberInput min={1} max={16384} placeholder="元のサイズ" value={item.resizeWidth} disabled={item.status === 'processing'} onChange={(next) => updateItem(item.id, { resizeWidth: String(next) })} />
                     </label>
                     <label className="field">
                       <span className="field-label">高さ（px）</span>
-                      <input type="number" className="input" min={1} max={16384} placeholder="元のサイズ" value={item.resizeHeight} disabled={item.status === 'processing'} onChange={(event) => updateItem(item.id, { resizeHeight: event.target.value })} />
+                      <NumberInput min={1} max={16384} placeholder="元のサイズ" value={item.resizeHeight} disabled={item.status === 'processing'} onChange={(next) => updateItem(item.id, { resizeHeight: String(next) })} />
                     </label>
                     {item.targetMime === 'image/jpeg' ? (
                       <label className="field">
                         <span className="field-label">JPEG背景色</span>
-                        <input type="color" value={item.bgColor} disabled={item.status === 'processing'} onChange={(event) => updateItem(item.id, { bgColor: event.target.value })} />
+                        <CustomColorPicker value={item.bgColor} disabled={item.status === 'processing'} onChange={(next) => updateItem(item.id, { bgColor: next })} />
                       </label>
                     ) : null}
                   </div>
@@ -400,7 +408,7 @@ export default function ImageBatchConvertTool() {
               <label htmlFor="batch-quality" className="field-label">既定の画質</label>
               <span className="field-value">{defaults.quality}%</span>
             </div>
-            <input id="batch-quality" type="range" className="range" min={10} max={100} step={1} value={defaults.quality} onChange={(event) => setDefaults((prev) => ({ ...prev, quality: Number(event.target.value) }))} />
+            <CustomSlider min={10} max={100} step={1} value={defaults.quality} onChange={(next) => setDefaults((prev) => ({ ...prev, quality: next }))} />
             <p className="field-hint">各ファイルの詳細設定から個別に変更できます。</p>
           </div>
         </div>

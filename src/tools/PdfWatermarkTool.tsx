@@ -1,7 +1,18 @@
 import { Download, ImagePlus } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { PdfComparePreview, PdfDropzone } from '../components/PdfToolParts';
-import { ErrorBanner, OutputPanel, RunBar, SegmentedControl, SelectField, Spinner } from '../components/ui';
+import {
+  CustomColorPicker,
+  CustomSlider,
+  ErrorBanner,
+  NumberInput,
+  OutputPanel,
+  RunBar,
+  SegmentedControl,
+  SelectField,
+  Spinner,
+  TextInput,
+} from '../components/ui';
 import { useToast } from '../context/ToastContext';
 import { usePdfFile } from '../hooks/usePdfFile';
 import { usePdfTextSupport } from '../hooks/usePdfTextSupport';
@@ -197,17 +208,7 @@ export default function PdfWatermarkTool() {
             <label htmlFor="pdf-wm-text" className="field-label">
               テキスト
             </label>
-            <input
-              id="pdf-wm-text"
-              type="text"
-              className="input"
-              value={text}
-              disabled={processing}
-              onChange={(event) => {
-                setText(event.target.value);
-                setResult(null);
-              }}
-            />
+            <TextInput value={text} onChange={(next) => { setText(next); setResult(null); }} disabled={processing} />
             <p className="field-hint">
               日本語・全角記号は日本語フォント（Noto Sans JP）を読み込んでPDFに埋め込みます（PDFには使った文字だけのサブセットを埋め込みます）。英数字・記号は標準フォントを使用します。長いテキストはページ幅に合わせて折り返します。
               {textSupport.checking ? ' フォントでの対応を確認しています…' : ''}
@@ -222,34 +223,12 @@ export default function PdfWatermarkTool() {
             <label htmlFor="pdf-wm-size" className="field-label">
               フォントサイズ（4〜300）
             </label>
-            <input
-              id="pdf-wm-size"
-              type="number"
-              className="input"
-              min={4}
-              max={300}
-              step={1}
-              value={fontSize}
-              disabled={processing}
-              onChange={(event) => {
-                setFontSize(event.target.value);
-                setResult(null);
-              }}
-            />
+            <NumberInput value={Number(fontSize) || 4} min={4} max={300} step={1} disabled={processing} onChange={(next) => { setFontSize(String(next)); setResult(null); }} />
           </div>
           <div className="field">
             <span className="field-label">文字色</span>
             <div className="pdf-color-row">
-              <input
-                type="color"
-                value={color}
-                disabled={processing}
-                aria-label="ウォーターマークの文字色"
-                onChange={(event) => {
-                  setColor(event.target.value);
-                  setResult(null);
-                }}
-              />
+              <CustomColorPicker value={color} onChange={(next) => { setColor(next); setResult(null); }} />
               <span className="pdf-color-value">{color.toUpperCase()}</span>
             </div>
           </div>
@@ -292,20 +271,7 @@ export default function PdfWatermarkTool() {
               </label>
               <span className="field-value">{widthPercent}%</span>
             </div>
-            <input
-              id="pdf-wm-width"
-              type="range"
-              className="range"
-              min={5}
-              max={100}
-              step={1}
-              value={widthPercent}
-              disabled={processing}
-              onChange={(event) => {
-                setWidthPercent(Number(event.target.value));
-                setResult(null);
-              }}
-            />
+            <CustomSlider min={5} max={100} step={1} value={widthPercent} disabled={processing} onChange={(next) => { setWidthPercent(next); setResult(null); }} />
           </div>
         ) : null}
         <div className="field">
@@ -315,20 +281,7 @@ export default function PdfWatermarkTool() {
             </label>
             <span className="field-value">{opacity}%</span>
           </div>
-          <input
-            id="pdf-wm-opacity"
-            type="range"
-            className="range"
-            min={5}
-            max={100}
-            step={1}
-            value={opacity}
-            disabled={processing}
-            onChange={(event) => {
-              setOpacity(Number(event.target.value));
-              setResult(null);
-            }}
-          />
+          <CustomSlider min={5} max={100} step={1} value={opacity} disabled={processing} onChange={(next) => { setOpacity(next); setResult(null); }} />
         </div>
         <div className="field">
           <div className="field-head">
@@ -337,20 +290,7 @@ export default function PdfWatermarkTool() {
             </label>
             <span className="field-value">{rotation}°</span>
           </div>
-          <input
-            id="pdf-wm-rotation"
-            type="range"
-            className="range"
-            min={-180}
-            max={180}
-            step={1}
-            value={rotation}
-            disabled={processing}
-            onChange={(event) => {
-              setRotation(Number(event.target.value));
-              setResult(null);
-            }}
-          />
+          <CustomSlider min={-180} max={180} step={1} value={rotation} disabled={processing} onChange={(next) => { setRotation(next); setResult(null); }} />
         </div>
         <SelectField
           label="位置"
@@ -387,14 +327,11 @@ export default function PdfWatermarkTool() {
             <label htmlFor="pdf-wm-pages" className="field-label">
               ページ指定（例: 1,3-5）
             </label>
-            <input
-              id="pdf-wm-pages"
-              className="input input--mono"
-              value={rangeInput}
+            <TextInput value={rangeInput}
               disabled={processing}
               placeholder="1,3-5"
-              onChange={(event) => {
-                setRangeInput(event.target.value);
+              onChange={(next) => {
+                setRangeInput(next);
                 setResult(null);
               }}
             />

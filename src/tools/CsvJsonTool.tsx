@@ -10,6 +10,7 @@ import {
   SegmentedControl,
   SelectField,
   SwitchRow,
+  Textarea,
 } from '../components/ui';
 import { useCopy } from '../hooks/useCopy';
 import { useRunHotkey } from '../hooks/useHotkeys';
@@ -201,14 +202,11 @@ export default function CsvJsonTool() {
           </label>
           <span className="field-meta">ファイル選択または直接入力</span>
         </div>
-        <textarea
-          id="csv-json-input"
-          className="textarea textarea--mono"
-          rows={8}
+        <Textarea rows={8}
           placeholder={PLACEHOLDERS[mode]}
           value={input}
-          onChange={(event) => {
-            setInput(event.target.value);
+          onChange={(next) => {
+            setInput(next);
             clearResult();
           }}
           spellCheck={false}
@@ -290,10 +288,7 @@ export default function CsvJsonTool() {
       >
         {output !== null ? (
           <>
-            <textarea
-              readOnly
-              className="textarea textarea--mono"
-              rows={11}
+            <Textarea rows={11}
               value={output}
               aria-label={`変換結果の${outputLabel}`}
             />

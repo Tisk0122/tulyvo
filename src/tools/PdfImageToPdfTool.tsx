@@ -1,7 +1,15 @@
 import { Download, FileImage, Image as ImageIcon, Trash2, Upload } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { PdfBytesPreview } from '../components/PdfToolParts';
-import { ErrorBanner, OutputPanel, Placeholder, RunBar, SegmentedControl, Spinner } from '../components/ui';
+import {
+  ErrorBanner,
+  OutputPanel,
+  Placeholder,
+  RunBar,
+  SegmentedControl,
+  Spinner,
+  NumberInput,
+} from '../components/ui';
 import { useToast } from '../context/ToastContext';
 import { downloadBlob } from '../lib/download';
 import { formatBytes, stripExtension } from '../lib/format';
@@ -273,17 +281,13 @@ export default function PdfImageToPdfTool({ acceptMode = 'any' }: PdfImageToPdfT
             </label>
             <span className="field-value">mm</span>
           </div>
-          <input
-            id="image-pdf-margin"
-            type="number"
-            className="input"
-            min={0}
+          <NumberInput min={0}
             max={100}
             step={1}
             value={marginMm}
             disabled={processing}
-            onChange={(event) => {
-              setMarginMm(event.target.value);
+            onChange={(next) => {
+              setMarginMm(String(next));
               setResult(null);
             }}
           />
@@ -316,17 +320,13 @@ export default function PdfImageToPdfTool({ acceptMode = 'any' }: PdfImageToPdfT
               </label>
               <span className="field-value">{quality}%</span>
             </div>
-            <input
-              id="image-pdf-quality"
-              type="range"
-              className="range"
-              min={40}
+            <NumberInput min={40}
               max={100}
               step={1}
               value={quality}
               disabled={processing}
-              onChange={(event) => {
-                setQuality(Number(event.target.value));
+              onChange={(next) => {
+                setQuality(Number(next));
                 setResult(null);
               }}
             />

@@ -1,7 +1,13 @@
 import { Download, FileImage, Image as ImageIcon } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { FileDropzone } from '../components/FileDropzone';
-import { ErrorBanner, OutputPanel, Placeholder, RunBar, SegmentedControl } from '../components/ui';
+import {
+  ErrorBanner,
+  OutputPanel,
+  Placeholder,
+  RunBar,
+  SegmentedControl,
+} from '../components/ui';
 import { useToast } from '../context/ToastContext';
 import { useRunHotkey } from '../hooks/useHotkeys';
 import { useImageFile } from '../hooks/useImageFile';

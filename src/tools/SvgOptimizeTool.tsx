@@ -1,6 +1,12 @@
 import { Copy, Download, FileCode } from 'lucide-react';
 import { useRef, useState } from 'react';
-import { ErrorBanner, OutputPanel, Placeholder, RunBar } from '../components/ui';
+import {
+  ErrorBanner,
+  OutputPanel,
+  Placeholder,
+  RunBar,
+  Textarea,
+} from '../components/ui';
 import { useToast } from '../context/ToastContext';
 import { downloadBlob } from '../lib/download';
 import { formatBytes } from '../lib/format';
@@ -84,13 +90,10 @@ export default function SvgOptimizeTool() {
         <label htmlFor="svg-input" className="field-label">
           SVGコード
         </label>
-        <textarea
-          id="svg-input"
-          className="textarea"
-          rows={12}
+        <Textarea rows={12}
           value={input}
-          onChange={(event) => {
-            setInput(event.target.value);
+          onChange={(next) => {
+            setInput(next);
             setResult(null);
             setRunError(null);
           }}

@@ -2,7 +2,15 @@ import { Download, Eraser, Image as ImageIcon } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { FileDropzone } from '../components/FileDropzone';
 import { ImagePreviewCard } from '../components/ImagePreviewCard';
-import { ErrorBanner, OutputPanel, Placeholder, RunBar, Spinner } from '../components/ui';
+import {
+  CustomColorPicker,
+  CustomSlider,
+  ErrorBanner,
+  OutputPanel,
+  Placeholder,
+  RunBar,
+  Spinner,
+} from '../components/ui';
 import { useToast } from '../context/ToastContext';
 import { useRunHotkey } from '../hooks/useHotkeys';
 import { useImageFile } from '../hooks/useImageFile';
@@ -163,17 +171,7 @@ export default function ImageTransparentTool() {
           <label htmlFor="transparent-color" className="field-label">
             透明にする色
           </label>
-          <input
-            id="transparent-color"
-            type="color"
-            value={color}
-            disabled={!meta || working}
-            onChange={(event) => {
-              setColor(event.target.value);
-              runRef.current += 1;
-              setResult(null);
-            }}
-          />
+          <CustomColorPicker value={color} onChange={(next) => { setColor(next); runRef.current += 1; setResult(null); }} />
         </div>
         <div className="field">
           <div className="field-head">
@@ -182,21 +180,7 @@ export default function ImageTransparentTool() {
             </label>
             <span className="field-value">{tolerance}</span>
           </div>
-          <input
-            id="transparent-tolerance"
-            type="range"
-            className="range"
-            min={0}
-            max={100}
-            step={1}
-            value={tolerance}
-            disabled={!meta || working}
-            onChange={(event) => {
-              setTolerance(Number(event.target.value));
-              runRef.current += 1;
-              setResult(null);
-            }}
-          />
+          <CustomSlider min={0} max={100} step={1} value={tolerance} disabled={!meta || working} onChange={(next) => { setTolerance(next); runRef.current += 1; setResult(null); }} />
           <p className="field-hint">値を大きくすると、指定色に近い色も透明になります。</p>
         </div>
       </div>

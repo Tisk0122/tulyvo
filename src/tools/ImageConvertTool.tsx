@@ -9,6 +9,7 @@ import {
   RunBar,
   SegmentedControl,
   Spinner,
+  NumberInput,
 } from '../components/ui';
 import { useToast } from '../context/ToastContext';
 import { useRunHotkey } from '../hooks/useHotkeys';
@@ -196,16 +197,12 @@ export default function ImageConvertTool() {
               </label>
               <span className="field-value">{quality}%</span>
             </div>
-            <input
-              id="convert-quality"
-              type="range"
-              className="range"
-              min={10}
+            <NumberInput min={10}
               max={100}
               step={1}
               value={quality}
               disabled={processing}
-              onChange={(event) => changeQuality(Number(event.target.value))}
+              onChange={(next) => changeQuality(Number(next))}
               aria-valuetext={`${quality}%`}
             />
             <p className="field-hint">数値を下げるほどファイルサイズは小さくなりますが、画質は粗くなります。</p>

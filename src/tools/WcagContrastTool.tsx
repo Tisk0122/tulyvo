@@ -1,6 +1,12 @@
 
 import { useMemo, useState } from 'react';
-import { Button, OutputPanel, RunBar } from '../components/ui';
+import {
+  Button,
+  CustomColorPicker,
+  OutputPanel,
+  RunBar,
+  TextInput,
+} from '../components/ui';
 import { useCopy } from '../hooks/useCopy';
 
 function hexToRgb(hex: string) {
@@ -50,15 +56,15 @@ export default function WcagContrastTool() {
           <div className="field">
             <label htmlFor="wcag-fg" className="field-label">文字色</label>
             <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
-              <input id="wcag-fg" type="color" className="color-native" value={fg} onChange={(e) => setFg(e.target.value)} />
-              <input type="text" className="input input--mono" value={fg} onChange={(e) => setFg(e.target.value)} />
+              <CustomColorPicker value={fg} onChange={setFg} />
+              <TextInput value={fg} onChange={setFg} />
             </div>
           </div>
           <div className="field">
             <label htmlFor="wcag-bg" className="field-label">背景色</label>
             <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
-              <input id="wcag-bg" type="color" className="color-native" value={bg} onChange={(e) => setBg(e.target.value)} />
-              <input type="text" className="input input--mono" value={bg} onChange={(e) => setBg(e.target.value)} />
+              <CustomColorPicker value={bg} onChange={setBg} />
+              <TextInput value={bg} onChange={setBg} />
             </div>
           </div>
         </div>
